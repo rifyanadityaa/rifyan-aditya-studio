@@ -417,8 +417,8 @@ function renderHome() {
     </div>
     ${a.experience?.length ? `
     <div class="exp">
-      ${label("Pengalaman")}
-      <ol class="exp-list">${a.experience.map((e) => `<li><span class="mono">${esc(e.period)}</span><strong>${esc(e.role)}</strong><span>${esc(e.org)}</span></li>`).join("")}</ol>
+      ${label("Pengalaman · sumber: LinkedIn")}
+      <ol class="exp-list">${a.experience.map((e) => `<li><span class="mono">${esc(e.period)}</span><div><strong>${esc(e.role)}</strong>${e.desc ? `<p>${esc(e.desc)}</p>` : ""}</div><span class="exp-org">${esc(e.org)}</span></li>`).join("")}</ol>
     </div>` : ""}
   </div>
 </section>`;

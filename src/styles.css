@@ -245,7 +245,8 @@ em { font-style: normal; color: var(--accent); }
 .exp-list li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 4fr); gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
 .exp-list .mono { color: var(--muted); }
 .exp-list strong { font-weight: 500; }
-.exp-list span:last-child { color: var(--ink-2); }
+.exp-list .exp-org { color: var(--ink-2); }
+.exp-list li p { margin: 4px 0 0; font-size: 15px; color: var(--muted); max-width: 34em; }
 @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .exp-list li { grid-template-columns: 1fr; } }
 
 /* faq */

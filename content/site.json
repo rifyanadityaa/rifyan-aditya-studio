@@ -5,21 +5,21 @@
   "role": "Business Website & Web Application Developer",
   "url": "https://rifyan-aditya-studio.netlify.app",
   "lang": "id",
-  "description": "Website dan aplikasi web untuk UMKM, supplier industri, rental alat, trading, dan bisnis jasa di Indonesia. Dibangun oleh Rifyan Aditya, berlatar belakang business development dan analisis komersial.",
+  "description": "Website dan aplikasi web untuk UMKM, supplier industri, rental, dan trading di Indonesia. Dibangun oleh Rifyan Aditya, berlatar belakang operasional, inventory, dan teknik otomasi elektro.",
   "contact": {
     "whatsapp": "",
     "whatsappMessage": "Halo Rifyan, saya ingin diskusi tentang website atau aplikasi untuk bisnis saya. Nama bisnis: ... Bidang usaha: ... Yang ingin dirapikan: ...",
     "email": "",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/rifyanaditya",
     "threads": "",
     "instagram": "",
-    "location": "Indonesia, kerja remote"
+    "location": "Jakarta, kerja remote"
   },
   "hero": {
     "eyebrow": "Menerima project baru · UMKM & bisnis B2B",
     "titleBefore": "Dari chat dan Excel, menjadi website yang",
     "titleEmphasis": "bekerja.",
-    "lead": "Saya Rifyan Aditya. Latar belakang saya business development dan analisis komersial. Saya membangun website dan aplikasi web untuk UMKM, supplier industri, rental, dan trading, dimulai dari cara bisnis Anda mendapat dan melayani pelanggan."
+    "lead": "Saya Rifyan Aditya. Sehari-hari saya bekerja di operasional: mengelola inventory suku cadang, master data, dan aset perusahaan. Saya tahu bagaimana katalog, stok, dan laporan yang berantakan memperlambat bisnis. Sekarang saya membangun website dan aplikasi web untuk merapikannya."
   },
   "process": [
     {
@@ -116,28 +116,81 @@
     }
   ],
   "about": {
-    "title": "Dari ruang rapat bisnis ke membangun website.",
+    "title": "Dari gudang, data stok, dan lantai produksi ke membangun website.",
     "paragraphs": [
-      "Halo, saya Rifyan. Sebagian besar karier saya ada di business development, product development, sales, analisis komersial, dan perbaikan operasional.",
-      "Pekerjaan itu membuat saya terbiasa dengan pertanyaan seperti: kenapa calon pelanggan berhenti membalas, kenapa membuat penawaran butuh tiga hari, kenapa data penjualan tersebar di lima file. Sekarang saya menjawab pertanyaan itu dengan membangun websitenya sendiri.",
+      "Halo, saya Rifyan. Saya lulusan Teknik Otomasi Elektro ITS, dan sekarang bekerja sebagai Parts Analyst di industri forklift dan material handling di Jakarta.",
+      "Pekerjaan saya sehari-hari: merencanakan stok suku cadang, menjaga master data dan katalog part tetap akurat, memprediksi kebutuhan dari data penjualan, dan memilah barang yang lambat atau tidak bergerak. Sebelumnya saya mengelola aset perusahaan dan proyek panel surya, serta menjalani management trainee di pabrik air minum kemasan.",
+      "Dari situ saya melihat masalah yang sama berulang: data tersebar di banyak file, katalog sulit dicari, laporan dibuat manual. Itu yang sekarang saya bantu rapikan lewat website dan aplikasi web.",
       "Saya menulis kode dengan bantuan AI. Keputusan tentang apa yang perlu dibangun, dan pengecekan apakah semuanya benar-benar berjalan, tetap saya kerjakan sendiri. Studio ini masih baru, dan semua karya di sini diberi label apa adanya."
     ],
     "facts": [
       {
-        "label": "Latar belakang",
-        "value": "Business development · Product · Sales · Analisis komersial"
+        "label": "Pekerjaan sekarang",
+        "value": "Parts Analyst, industri forklift & material handling"
       },
       {
-        "label": "Fokus",
-        "value": "Website & aplikasi web untuk UMKM dan B2B"
+        "label": "Keahlian",
+        "value": "Inventory & master data · Asset management · Manufacturing operations · Continuous improvement"
       },
       {
-        "label": "Alat kerja",
+        "label": "Pendidikan",
+        "value": "S1 Teknik Otomasi Elektro, ITS · D3 Teknik Elektro, Universitas Jember"
+      },
+      {
+        "label": "Sertifikasi",
+        "value": "Data Analysis Using Python"
+      },
+      {
+        "label": "Alat kerja web",
         "value": "Claude · GitHub · Netlify · HTML, CSS, JavaScript"
       },
       {
-        "label": "Cara kerja",
-        "value": "Remote, seluruh Indonesia · Bahasa Indonesia"
+        "label": "Lokasi",
+        "value": "Jakarta · kerja remote, seluruh Indonesia"
+      }
+    ],
+    "experience": [
+      {
+        "period": "Mar 2026 – sekarang",
+        "role": "Parts Analyst",
+        "org": "Distributor forklift & material handling, Jakarta",
+        "desc": "Perencanaan stok suku cadang, master data & katalog part, forecasting dari data unit dan penjualan."
+      },
+      {
+        "period": "Sep 2024 – Feb 2026",
+        "role": "Administration & Asset Management",
+        "org": "Perusahaan yang sama, Jakarta",
+        "desc": "Inventaris aset, pelaporan, koordinasi pengadaan, proyek instalasi panel surya (PLTS) di kantor cabang."
+      },
+      {
+        "period": "Jun 2023 – Jun 2024",
+        "role": "Management Trainee",
+        "org": "PT Sariguna Primatirta Tbk (Tanobel), Surabaya",
+        "desc": "Proses produksi AMDK, gudang, QC/QA, utility & engineering."
+      },
+      {
+        "period": "Okt 2022 – Agu 2023",
+        "role": "Member of Research and Competition",
+        "org": "Society of Renewable Energy ITS",
+        "desc": ""
+      },
+      {
+        "period": "Feb – Jul 2022",
+        "role": "Student Internship",
+        "org": "PT Yobel Jewellery Manufaktur",
+        "desc": ""
+      },
+      {
+        "period": "Okt 2021 – Jan 2022",
+        "role": "Research and Development Team",
+        "org": "Institut Teknologi Sepuluh Nopember",
+        "desc": ""
+      },
+      {
+        "period": "Jul – Sep 2019",
+        "role": "Student Internship",
+        "org": "PT PLN UPT Probolinggo",
+        "desc": "Pemeliharaan trafo, sistem kontrol, analisis data."
       }
     ]
   },
@@ -221,11 +274,11 @@
     {
       "title": "Business analyst",
       "sub": "Sebelum ada kode",
-      "text": "Memetakan proses, mencari di mana waktu dan calon pelanggan hilang, lalu menulis kebutuhan yang jelas dan bisa diukur.",
+      "text": "Memetakan proses, mencari di mana waktu dan calon pelanggan hilang, lalu menulis kebutuhan yang jelas dan bisa diukur. Kebiasaan dari pekerjaan inventory dan data sehari-hari.",
       "tags": [
         "Process mapping",
         "Requirement",
-        "Analisis komersial"
+        "Analisis data"
       ]
     },
     {
