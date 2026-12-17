@@ -1,0 +1,152 @@
+{
+  "_catatan": "Satu file = satu project. Untuk menambah project baru: salin file ini, ganti nama file dan slug, isi teksnya, lalu taruh screenshot di folder dengan nama yang sama dengan slug.",
+  "slug": "tumpu",
+  "order": 1,
+  "featured": true,
+  "published": true,
+  "name": "TUMPU",
+  "fullName": "TUMPU, website rental alat berat",
+  "type": "concept",
+  "industry": "Rental alat berat & material handling",
+  "category": "Katalog produk & lead generation B2B",
+  "year": "2026",
+  "status": "Live demo, perbaikan audit menunggu merge",
+  "accent": "#F2B200",
+  "accentInk": "#15181B",
+  "summary": "Website katalog untuk perusahaan sewa forklift, excavator, dan crane: tarif tertera per unit, estimasi biaya sewa dihitung otomatis, dan permintaan penawaran masuk dengan data lengkap.",
+  "overview": "TUMPU (PT Tumpu Daya Industri) adalah perusahaan rental alat berat fiktif di Jabodetabek dan Jawa Barat. Website ini saya buat sebagai contoh untuk pemilik usaha rental sungguhan: bagaimana katalog, harga, dan proses minta penawaran bisa dipindahkan dari chat WhatsApp dan file PDF ke satu website yang rapi.",
+  "problems": [
+    "Calon penyewa harus chat dulu hanya untuk tahu tarif, sehingga sales menghabiskan waktu menjawab pertanyaan yang sama.",
+    "Bagian procurement butuh angka total untuk budgeting sebelum meminta penawaran resmi.",
+    "Pesan WhatsApp dari calon pelanggan sering tidak lengkap, misalnya hanya \"ada forklift?\".",
+    "Permintaan dari website tidak tercatat rapi dan sulit ditindaklanjuti.",
+    "Katalog berbentuk PDF sulit dicari dan sulit diperbarui."
+  ],
+  "users": [
+    {
+      "who": "Procurement / purchasing",
+      "need": "Angka dan spesifikasi untuk membandingkan vendor."
+    },
+    {
+      "who": "Site manager / kepala gudang",
+      "need": "Unit yang cepat tersedia, lebih suka WhatsApp."
+    },
+    {
+      "who": "Pemilik usaha rental",
+      "need": "Lead yang lebih rapi dan tampil lebih profesional dari kompetitor."
+    }
+  ],
+  "solution": "Satu website statis yang ringan dengan 15 unit dalam 7 kategori. Setiap unit menampilkan spesifikasi dan tarif harian, mingguan, bulanan. Kalkulator menghitung total biaya sewa termasuk operator, BBM, mobilisasi, dan PPN. Semua tombol WhatsApp mengirim pesan yang sudah berisi nama dan kode unit.",
+  "features": [
+    {
+      "title": "Katalog dengan filter",
+      "text": "Filter kategori, kapasitas, ketersediaan, dan pencarian teks. Hasil filter bisa dibagikan sebagai link."
+    },
+    {
+      "title": "Detail unit",
+      "text": "Spesifikasi, tiga tingkat tarif, kegunaan, dan unit sejenis."
+    },
+    {
+      "title": "Estimator biaya sewa",
+      "text": "Rincian sewa, lembur, operator, BBM, mobilisasi, dan PPN 11%, dengan tips memilih tarif yang lebih hemat."
+    },
+    {
+      "title": "WhatsApp otomatis",
+      "text": "Pesan berisi unit, kode, dan kapasitas, sehingga sales langsung tahu apa yang ditanyakan."
+    },
+    {
+      "title": "Form permintaan penawaran",
+      "text": "Validasi kolom wajib, nomor referensi, dan data estimasi terisi otomatis. Cadangan kirim via WhatsApp."
+    },
+    {
+      "title": "Siap dibuka di HP",
+      "text": "Tata letak mobile, tombol WhatsApp melayang, ukuran tombol nyaman untuk jari."
+    }
+  ],
+  "journey": [
+    "Calon penyewa memilih jenis unit dan kapasitas di beranda.",
+    "Katalog menampilkan unit yang cocok beserta tarifnya.",
+    "Di halaman detail, ia menghitung estimasi biaya untuk durasi dan lokasi proyek.",
+    "Satu klik membawa rincian estimasi ke form permintaan penawaran.",
+    "Tim sales menerima permintaan yang sudah lengkap, atau pesan WhatsApp yang sudah menyebut unitnya."
+  ],
+  "stack": [
+    {
+      "name": "HTML, CSS, JavaScript",
+      "why": "Tanpa framework, halaman ringan dan mudah dirawat."
+    },
+    {
+      "name": "Netlify",
+      "why": "Hosting gratis untuk tahap demo, ditambah Netlify Forms untuk form penawaran."
+    },
+    {
+      "name": "GitHub",
+      "why": "Menyimpan kode dan riwayat perubahan; setiap push otomatis di-deploy."
+    },
+    {
+      "name": "Claude",
+      "why": "AI-assisted development untuk menulis kode, lalu dicek dan dites."
+    }
+  ],
+  "testing": [
+    "85 cek otomatis lulus di layar desktop (1366px) dan HP (390px): filter, link, form, tombol, tampilan mobile.",
+    "Lighthouse mobile, diukur di komputer lokal: Performance 99, Accessibility 100, Best Practices 100, SEO 100.",
+    "Hitungan estimator dicocokkan dengan hitungan manual."
+  ],
+  "design": [
+    "Charcoal, abu beton, dan kuning keselamatan sebagai satu-satunya warna aksen. Kuning dipilih karena memang warna standar alat berat dan rambu K3.",
+    "Huruf judul sempit seperti stensil dan decal unit, huruf teks yang mudah dibaca di layar kecil dengan angka rapi untuk tabel tarif.",
+    "Motif pelat data (kode unit dan kapasitas) yang meniru pelat spesifikasi di alat berat asli.",
+    "Ilustrasi garis buatan sendiri, bukan foto stok, karena perusahaan fiktif tidak punya foto unit asli.",
+    "Tanpa testimoni dan tanpa angka klien. Label \"Website demo\" tampil di setiap halaman."
+  ],
+  "impact": [
+    "Pertanyaan harga yang berulang bisa dijawab website, sehingga sales fokus pada calon penyewa yang serius.",
+    "Permintaan penawaran masuk dengan unit, durasi, dan lokasi yang sudah terisi.",
+    "Procurement bisa membuat budget lebih cepat dari estimasi yang rinci.",
+    "Katalog dan tarif bisa diperbarui dari satu file data."
+  ],
+  "impactNote": "Ini dampak yang diharapkan, bukan hasil terukur. TUMPU adalah concept project dan belum dipakai bisnis sungguhan.",
+  "commercial": "Cocok ditawarkan ke perusahaan rental forklift, alat berat, genset, scaffolding, atau mobil proyek yang saat ini hanya punya katalog PDF atau akun media sosial. Satu kontrak sewa crane seminggu di data demo bernilai puluhan juta rupiah, jadi website cukup menghasilkan satu kontrak tambahan untuk menutup biayanya.",
+  "liveUrl": "https://tumpu-rental-demo.netlify.app/",
+  "repo": {
+    "label": "GitHub privat, tersedia saat diminta",
+    "url": ""
+  },
+  "cover": "home-desktop.webp",
+  "coverMobile": "home-mobile.webp",
+  "ogImage": "og.jpg",
+  "fullPage": "home-full.webp",
+  "showcase": [
+    {
+      "label": "Beranda",
+      "desktop": "home-desktop.webp",
+      "mobile": "home-mobile.webp",
+      "caption": "Pesan utama langsung menjawab dua pertanyaan penyewa: unit apa yang ada, dan apakah tarifnya jelas. Pencarian cepat membawa ke katalog yang sudah terfilter."
+    },
+    {
+      "label": "Katalog & filter",
+      "desktop": "katalog-desktop.webp",
+      "mobile": "katalog-mobile.webp",
+      "caption": "Filter kategori, kapasitas, dan ketersediaan. Link hasil filter bisa dikirim sales ke calon penyewa."
+    },
+    {
+      "label": "Detail unit",
+      "desktop": "unit-desktop.webp",
+      "mobile": "unit-mobile.webp",
+      "caption": "Spesifikasi dan tiga tingkat tarif dalam satu layar, dengan tombol WhatsApp yang menyebut kode unit."
+    },
+    {
+      "label": "Estimator biaya",
+      "desktop": "estimasi-desktop.webp",
+      "mobile": "estimasi-mobile.webp",
+      "caption": "Total biaya sewa dirinci per komponen. Contoh di layar: forklift 3 ton, 14 hari, area Bekasi & Karawang."
+    },
+    {
+      "label": "Form penawaran",
+      "desktop": "penawaran-desktop.webp",
+      "mobile": "penawaran-mobile.webp",
+      "caption": "Data dari estimator terisi otomatis. Kolom wajib divalidasi sebelum dikirim."
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "_catatan": "File ini berisi semua teks umum website. Ubah teksnya saja, jangan hapus tanda kutip, koma, atau kurung. Setelah disimpan dan di-push ke GitHub, Netlify otomatis membangun ulang website.",
+  "name": "Rifyan Aditya Studio",
+  "owner": "Rifyan Aditya",
+  "role": "Business Website & Web Application Developer",
+  "url": "https://rifyan-aditya-studio.netlify.app",
+  "lang": "id",
+  "description": "Website dan aplikasi web untuk UMKM, supplier industri, rental alat, trading, dan bisnis jasa di Indonesia. Dibangun oleh Rifyan Aditya, berlatar belakang business development dan analisis komersial.",
+  "contact": {
+    "whatsapp": "",
+    "whatsappMessage": "Halo Rifyan, saya ingin diskusi tentang website atau aplikasi untuk bisnis saya. Nama bisnis: ... Bidang usaha: ... Yang ingin dirapikan: ...",
+    "email": "",
+    "linkedin": "",
+    "threads": "",
+    "instagram": "",
+    "location": "Indonesia, kerja remote"
+  },
+  "hero": {
+    "eyebrow": "Website & aplikasi web untuk bisnis",
+    "titleBefore": "Saya membangun website dan aplikasi web untuk bisnis yang masih berjalan di",
+    "titleEmphasis": "chat, Excel, dan kertas.",
+    "lead": "Latar belakang saya business development, sales, dan analisis komersial. Karena itu setiap project saya mulai dari proses bisnis Anda: dari mana calon pelanggan datang, pertanyaan apa yang terus berulang, dan pekerjaan apa yang masih dicatat manual.",
+    "facts": [
+      {
+        "label": "Untuk",
+        "value": "UMKM, supplier industri, rental alat, trading, bisnis jasa"
+      },
+      {
+        "label": "Lokasi",
+        "value": "Indonesia, kerja remote"
+      },
+      {
+        "label": "Cara kerja",
+        "value": "Kode ditulis dengan bantuan AI (Claude), lalu dicek dan dites sebelum diserahkan"
+      }
+    ]
+  },
+  "services": [
+    {
+      "title": "Company profile & katalog produk",
+      "for": "Bisnis yang setiap hari ditanya \"ada barang apa, harganya berapa?\" lewat WhatsApp.",
+      "deliver": [
+        "Halaman produk atau unit dengan spesifikasi dan harga",
+        "Tombol WhatsApp yang otomatis menyebut produk yang ditanyakan",
+        "SEO dasar agar muncul di Google"
+      ]
+    },
+    {
+      "title": "Landing page promosi",
+      "for": "Kampanye, produk baru, atau iklan Meta/Google yang butuh satu halaman tujuan yang jelas.",
+      "deliver": [
+        "Satu halaman dengan satu tujuan",
+        "Form atau tombol WhatsApp",
+        "Siap dipasang tracking iklan"
+      ]
+    },
+    {
+      "title": "Form penawaran & booking",
+      "for": "Bisnis yang menerima permintaan harga atau jadwal dengan data yang sering tidak lengkap.",
+      "deliver": [
+        "Form terstruktur dengan validasi",
+        "Kalkulator estimasi harga bila relevan",
+        "Notifikasi ke email atau WhatsApp"
+      ]
+    },
+    {
+      "title": "Aplikasi web internal",
+      "for": "Tim yang mengelola order, stok, atau jadwal di spreadsheet yang dipakai banyak orang.",
+      "deliver": [
+        "Pencatatan data dengan akses login",
+        "Laporan dan dashboard yang dipakai untuk keputusan",
+        "Bisa dibuka di HP"
+      ]
+    },
+    {
+      "title": "Otomasi proses bisnis",
+      "for": "Pekerjaan yang mengetik ulang data yang sama dari form ke Excel, lalu ke WhatsApp.",
+      "deliver": [
+        "Alur otomatis antara form, Google Sheets, email, dan WhatsApp",
+        "Pengingat dan rekap terjadwal",
+        "Dokumentasi alur yang bisa dibaca tim"
+      ]
+    },
+    {
+      "title": "Pemeliharaan website",
+      "for": "Website yang sudah jalan dan perlu diperbarui rutin tanpa merekrut staf IT.",
+      "deliver": [
+        "Update konten, produk, dan harga",
+        "Cek form, link, dan kecepatan setiap bulan",
+        "Backup dan laporan singkat"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "title": "Ngobrol 30 menit",
+      "time": "Gratis",
+      "text": "Anda ceritakan proses yang berjalan sekarang. Saya akan bertanya soal angka: berapa chat masuk per hari, pertanyaan apa yang paling sering, di mana data dicatat."
+    },
+    {
+      "title": "Ringkasan & penawaran tertulis",
+      "time": "1 sampai 3 hari",
+      "text": "Anda menerima ringkasan kebutuhan, ruang lingkup, harga, jadwal, dan daftar hal yang tidak termasuk. Tidak ada biaya tersembunyi."
+    },
+    {
+      "title": "Desain & demo awal",
+      "time": "Sesuai jadwal",
+      "text": "Saya kirim link demo yang bisa Anda buka di HP, bukan hanya gambar. Masukan Anda dicatat sebagai revisi."
+    },
+    {
+      "title": "Pengembangan & revisi",
+      "time": "Sesuai jadwal",
+      "text": "Fitur dibangun dan dites: form, tombol, tampilan mobile, kecepatan. Jumlah revisi sesuai penawaran."
+    },
+    {
+      "title": "Serah terima",
+      "time": "1 hari",
+      "text": "Website online di domain Anda, akun hosting atas nama Anda, ditambah panduan singkat cara memakai dan merawatnya."
+    }
+  ],
+  "pricingNote": "DRAFT, menunggu persetujuan. Harga \"mulai dari\" belum termasuk domain. Angka pasti ditulis di penawaran setelah diskusi. Pembayaran: 50% di awal, 50% sebelum website online.",
+  "packages": [
+    {
+      "name": "Landing page",
+      "scope": "1 halaman, form atau WhatsApp, SEO dasar",
+      "time": "1 sampai 2 minggu",
+      "revisions": "2 putaran",
+      "price": "Rp2.000.000",
+      "draft": true,
+      "for": "Promosi produk atau kampanye iklan"
+    },
+    {
+      "name": "Company profile",
+      "scope": "Sampai 6 halaman, WhatsApp, SEO dasar, setup domain",
+      "time": "2 sampai 3 minggu",
+      "revisions": "2 putaran",
+      "price": "Rp3.500.000",
+      "draft": true,
+      "for": "Bisnis yang butuh kredibilitas online"
+    },
+    {
+      "name": "Katalog produk",
+      "scope": "Katalog dengan filter, halaman detail, WhatsApp per produk",
+      "time": "3 sampai 4 minggu",
+      "revisions": "2 putaran",
+      "price": "Rp4.500.000",
+      "draft": true,
+      "for": "Supplier, rental, dan trading dengan banyak produk"
+    },
+    {
+      "name": "Booking & penawaran",
+      "scope": "Form terstruktur, kalkulator estimasi, notifikasi",
+      "time": "5 sampai 6 minggu",
+      "revisions": "3 putaran",
+      "price": "Rp8.500.000",
+      "draft": true,
+      "for": "Bisnis yang menerima permintaan harga atau jadwal",
+      "highlight": true
+    },
+    {
+      "name": "Dashboard",
+      "scope": "Google Sheets + Looker Studio, laporan otomatis",
+      "time": "2 sampai 3 minggu",
+      "revisions": "2 putaran",
+      "price": "Rp3.000.000",
+      "draft": true,
+      "for": "Pemilik yang ingin melihat angka penjualan tanpa membuka banyak file"
+    },
+    {
+      "name": "Otomasi",
+      "scope": "Per alur kerja, misalnya form ke Google Sheets ke notifikasi",
+      "time": "1 sampai 2 minggu",
+      "revisions": "2 putaran",
+      "price": "Rp2.500.000",
+      "draft": true,
+      "for": "Data yang diketik ulang antar aplikasi"
+    },
+    {
+      "name": "Aplikasi web",
+      "scope": "Ditentukan setelah discovery",
+      "time": "Setelah discovery",
+      "revisions": "Sesuai penawaran",
+      "price": "Berdasarkan diskusi",
+      "draft": true,
+      "for": "Proses internal: order, stok, jadwal"
+    },
+    {
+      "name": "Pemeliharaan",
+      "scope": "Basic, Standar, atau Plus. Kontrak minimal 3 bulan",
+      "time": "Per bulan",
+      "revisions": "Sesuai paket",
+      "price": "Rp350.000/bulan",
+      "draft": true,
+      "for": "Website yang sudah online"
+    }
+  ],
+  "about": {
+    "title": "Dari business development ke membangun website.",
+    "paragraphs": [
+      "Saya Rifyan Aditya. Sebagian besar karier saya ada di business development, product development, sales, analisis komersial, dan perbaikan operasional.",
+      "Pekerjaan itu membuat saya terbiasa dengan pertanyaan seperti: kenapa calon pelanggan berhenti membalas, kenapa membuat penawaran butuh tiga hari, kenapa data penjualan tersebar di lima file berbeda. Website yang baik menjawab pertanyaan semacam itu, bukan sekadar terlihat bagus.",
+      "Sejak 2026 saya membangun website dan aplikasi web dengan bantuan AI. AI mempercepat penulisan kode. Keputusan tentang apa yang perlu dibangun, dan pengecekan apakah semuanya benar-benar berjalan, tetap saya kerjakan sendiri.",
+      "Studio ini masih baru. Semua karya di halaman ini adalah pekerjaan saya sendiri dan diberi label apa adanya."
+    ],
+    "quote": "Saya mulai dari proses bisnisnya, baru kemudian dari tampilannya.",
+    "skills": [
+      "Business process mapping",
+      "Product requirement",
+      "Analisis komersial",
+      "HTML, CSS, JavaScript",
+      "Netlify",
+      "GitHub",
+      "AI-assisted development (Claude)"
+    ]
+  },
+  "faq": [
+    {
+      "q": "Berapa lama website saya selesai?",
+      "a": "Landing page sekitar 1 sampai 2 minggu, company profile 2 sampai 3 minggu, katalog produk 3 sampai 4 minggu, website booking dan penawaran 5 sampai 6 minggu. Jadwal pasti ditulis di penawaran."
+    },
+    {
+      "q": "Apakah ada biaya bulanan untuk hosting?",
+      "a": "Website kecil sering cukup memakai paket gratis hosting seperti Netlify. Domain sendiri (.com atau .co.id) biasanya ratusan ribu rupiah per tahun. Semua biaya pihak ketiga saya jelaskan di awal, dan akun dibuat atas nama Anda."
+    },
+    {
+      "q": "Apakah saya bisa mengubah isi website sendiri?",
+      "a": "Bisa. Untuk perubahan sesekali, saya kerjakan lewat paket pemeliharaan. Bila Anda perlu mengubah produk atau harga setiap minggu, saya tambahkan panel admin sederhana."
+    },
+    {
+      "q": "Apa arti label Concept project?",
+      "a": "Concept project memakai perusahaan dan data fiktif. Saya membuatnya untuk menunjukkan apa yang bisa dibangun untuk satu jenis industri. Project untuk klien sungguhan diberi label Client project."
+    },
+    {
+      "q": "Apakah memakai template?",
+      "a": "Tidak. Desain dibuat sesuai bisnis dan calon pelanggan Anda. Bandingkan TUMPU dengan website ini: dua identitas visual yang berbeda."
+    },
+    {
+      "q": "Bagaimana sistem pembayaran?",
+      "a": "50% di awal sebagai tanda mulai, 50% sebelum website dipindahkan ke domain Anda. Rincian ditulis di penawaran."
+    },
+    {
+      "q": "Apakah kode dan website menjadi milik saya?",
+      "a": "Ya. Kode, domain, dan akun hosting atas nama Anda. Anda bebas melanjutkan dengan developer lain kapan pun."
+    }
+  ]
+}
