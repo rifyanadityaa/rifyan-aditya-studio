@@ -82,10 +82,6 @@
     {
       "name": "GitHub",
       "why": "Menyimpan kode dan riwayat perubahan; setiap push otomatis di-deploy."
-    },
-    {
-      "name": "Claude",
-      "why": "AI-assisted development untuk menulis kode, lalu dicek dan dites."
     }
   ],
   "testing": [

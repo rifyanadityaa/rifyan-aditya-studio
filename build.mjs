@@ -45,7 +45,7 @@ const featured = projects.find((p) => p.featured) || projects[0];
 // Tanpa nomor WhatsApp, semua tombol kontak mengarah ke form di bagian Kontak.
 const HAS_WA = Boolean((site.contact.whatsapp || "").replace(/\D/g, ""));
 if (!site.contact.email) warnings.push("Email belum diisi (content/site.json > contact.email).");
-if ((site.packages || []).some((p) => p.draft)) warnings.push("Masih ada paket harga berstatus draft (content/site.json > packages).");
+if (site.showPricing && (site.packages || []).some((p) => p.draft)) warnings.push("Masih ada paket harga berstatus draft (content/site.json > packages).");
 
 const TYPE_LABEL = {
   concept: { short: "Concept project", long: "Concept project: perusahaan dan data fiktif, dibuat untuk demonstrasi." },
@@ -130,7 +130,7 @@ for (const p of projects) {
 
 // ---------- layout ----------
 const NAV = [
-  ["karya", "Karya"], ["alur", "Masalah yang saya bantu"], ["layanan", "Layanan & harga"], ["proses", "Cara kerja"], ["tentang", "Tentang"], ["faq", "FAQ"], ["kontak", "Kontak"],
+  ["karya", "Karya"], ["alur", "Masalah yang saya bantu"], ...(site.showPricing ? [["layanan", "Layanan & harga"]] : []), ["proses", "Cara kerja"], ["tentang", "Tentang"], ["faq", "FAQ"], ["kontak", "Kontak"],
 ];
 
 const label = (text, cls = "") => `<p class="label${cls ? " " + cls : ""}"><span class="sq" aria-hidden="true"></span>${esc(text)}</p>`;
@@ -154,7 +154,7 @@ function layout({ title, description, pathname, ogImage, body, jsonld, bodyClass
 <meta property="og:image" content="${og}">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EEEDE8">
+<meta name="theme-color" content="#ECEFF0">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -364,7 +364,7 @@ function renderHome() {
   </div>
 </section>` : "";
 
-  const offers = `
+  const offers = !site.showPricing ? "" : `
 <section id="layanan" class="sec sec-panel" aria-labelledby="layanan-title">
   <div class="wrap">
     ${secHead(5, "Layanan & harga", "Pilih format. Harga awal tertulis, bukan \"hubungi kami\".", "layanan")}
@@ -386,7 +386,7 @@ function renderHome() {
   const process = `
 <section id="proses" class="sec" aria-labelledby="proses-title">
   <div class="wrap">
-    ${secHead(6, "Cara kerja", "Mulai kecil. Tidak ada yang dibangun sebelum jelas apa yang diukur.", "proses")}
+    ${secHead(site.showPricing ? 6 : 5, "Cara kerja", "Mulai kecil. Tidak ada yang dibangun sebelum jelas apa yang diukur.", "proses")}
     <ol class="steps">
       ${site.process.map((s, i) => `<li>
         <p class="mono step-n">Langkah ${pad(i + 1)}</p>
@@ -411,14 +411,14 @@ function renderHome() {
   const about = `
 <section id="tentang" class="sec" aria-labelledby="tentang-title">
   <div class="wrap">
-    ${secHead(7, "Tentang", esc(a.title), "tentang")}
+    ${secHead(site.showPricing ? 7 : 6, "Tentang", esc(a.title), "tentang")}
     <div class="about">
       <div class="about-text">${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
       <dl class="facts">${(a.facts || []).map((x) => `<div><dt class="mono">${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join("")}</dl>
     </div>
     ${a.experience?.length ? `
     <div class="exp">
-      ${label("Pengalaman · sumber: LinkedIn")}
+      ${label("Pengalaman")}
       <ol class="exp-list">${a.experience.map((e) => `<li><span class="mono">${esc(e.period)}</span><div><strong>${esc(e.role)}</strong>${e.desc ? `<p>${esc(e.desc)}</p>` : ""}</div><span class="exp-org">${esc(e.org)}</span></li>`).join("")}</ol>
     </div>` : ""}
   </div>
@@ -427,7 +427,7 @@ function renderHome() {
   const faq = `
 <section id="faq" class="sec sec-panel" aria-labelledby="faq-title">
   <div class="wrap">
-    ${secHead(8, "FAQ", "Pertanyaan yang biasanya muncul sebelum mulai.", "faq")}
+    ${secHead(site.showPricing ? 8 : 7, "FAQ", "Pertanyaan yang biasanya muncul sebelum mulai.", "faq")}
     <div class="faq">
       ${site.faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
     </div>
@@ -437,7 +437,7 @@ function renderHome() {
   const contact = `
 <section id="kontak" class="sec contact" aria-labelledby="kontak-title">
   <div class="wrap">
-    ${label("09 · Kontak")}
+    ${label(`${pad(site.showPricing ? 9 : 8)} · Kontak`)}
     <h2 id="kontak-title" class="contact-title">Punya proses yang ingin dirapikan? <em>Ceritakan.</em></h2>
     <div class="contact-grid">
       <div class="contact-info">
@@ -558,7 +558,7 @@ function renderCase(p, idx) {
       <p>Saya bisa membuat versi yang sesuai dengan produk, harga, dan cara kerja tim Anda.</p>
       <div class="actions">
         ${HAS_WA ? `<a class="pill" ${waAttrs(`Halo Rifyan, saya sudah melihat project ${p.name} di website Anda. Saya ingin diskusi untuk bisnis saya: ...`)}>${ICON.wa}<span>Diskusi via WhatsApp</span></a>` : `<a class="pill" href="/#kontak">Ceritakan bisnis Anda <span aria-hidden="true">→</span></a>`}
-        ${projects.length > 1 ? `<a class="pill pill-outline" href="/karya/${next.slug}/">Project berikutnya: ${esc(next.name)} <span aria-hidden="true">→</span></a>` : `<a class="pill pill-outline" href="/#layanan">Lihat layanan & harga <span aria-hidden="true">→</span></a>`}
+        ${projects.length > 1 ? `<a class="pill pill-outline" href="/karya/${next.slug}/">Project berikutnya: ${esc(next.name)} <span aria-hidden="true">→</span></a>` : `<a class="pill pill-outline" href="/#proses">Lihat cara kerja <span aria-hidden="true">→</span></a>`}
       </div>
     </div>
   </section>

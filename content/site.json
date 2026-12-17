@@ -121,7 +121,7 @@
       "Halo, saya Rifyan. Saya lulusan Teknik Otomasi Elektro ITS, dan sekarang bekerja sebagai Parts Analyst di Traktor Nusantara, Jakarta, untuk lini forklift dan material handling.",
       "Pekerjaan saya sehari-hari: merencanakan stok suku cadang, menjaga master data dan katalog part tetap akurat, memprediksi kebutuhan dari data penjualan, dan memilah barang yang lambat atau tidak bergerak. Sebelumnya saya mengelola aset perusahaan dan proyek panel surya, serta menjalani management trainee di pabrik air minum kemasan.",
       "Dari situ saya melihat masalah yang sama berulang: data tersebar di banyak file, katalog sulit dicari, laporan dibuat manual. Itu yang sekarang saya bantu rapikan lewat website dan aplikasi web.",
-      "Saya menulis kode dengan bantuan AI. Keputusan tentang apa yang perlu dibangun, dan pengecekan apakah semuanya benar-benar berjalan, tetap saya kerjakan sendiri. Studio ini masih baru, dan semua karya di sini diberi label apa adanya."
+      "Studio ini masih baru. Semua karya di sini adalah pekerjaan saya sendiri dan diberi label apa adanya."
     ],
     "facts": [
       {
@@ -142,7 +142,7 @@
       },
       {
         "label": "Alat kerja web",
-        "value": "Claude · GitHub · Netlify · HTML, CSS, JavaScript"
+        "value": "HTML, CSS, JavaScript · GitHub · Netlify"
       },
       {
         "label": "Lokasi",
@@ -284,7 +284,7 @@
     {
       "title": "Designer & developer",
       "sub": "Saat membangun",
-      "text": "Merancang tampilan untuk calon pelanggan Anda, membangun dengan bantuan AI (Claude), lalu mengetes setiap tombol, form, dan tampilan mobile.",
+      "text": "Merancang tampilan untuk calon pelanggan Anda, membangunnya, lalu mengetes setiap tombol, form, dan tampilan mobile.",
       "tags": [
         "UI/UX",
         "HTML · CSS · JS",
@@ -306,5 +306,6 @@
     "Website dinilai dari pertanyaan pelanggan yang dijawabnya, bukan dari animasinya.",
     "Tidak ada testimoni, klien, atau angka yang dikarang. Di website Anda, maupun di website saya.",
     "Kode, domain, dan akun atas nama Anda. Anda bebas pindah developer kapan pun."
-  ]
+  ],
+  "showPricing": false
 }

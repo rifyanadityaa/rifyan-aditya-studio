@@ -1,22 +1,23 @@
-/* Rifyan Aditya Studio: design system v2
-   Arah: teknis, minimal, tenang. Abu batu hangat + tinta + satu aksen oranye bata.
+/* Rifyan Aditya Studio: design system v3
+   Arah: teknis, minimal, industrial. Abu baja dingin + tinta biru-hitam + satu aksen hijau petrol.
    Huruf: Schibsted Grotesk (judul & teks) + JetBrains Mono (label, angka, metadata).
    Tanpa gradient, tanpa shadow dekoratif. Radius kecil, kecuali tombol berbentuk pil. */
 
 :root {
-  --bg: #eeede8;
-  --panel: #f7f6f2;
-  --ink: #111110;
-  --ink-2: #3b3a36;
-  --muted: #64625b;
-  --rule: #d4d2c9;
-  --accent: #d9480f;
-  --accent-text: #a8380b;
-  --dark: #121211;
-  --dark-2: #1d1d1b;
-  --on-dark: #eeede8;
-  --on-dark-muted: #a6a49c;
-  --rule-dark: #34332f;
+  --bg: #eceff0;
+  --panel: #f7f8f8;
+  --ink: #0e1517;
+  --ink-2: #333c3f;
+  --muted: #5f666b;
+  --rule: #cfd5d8;
+  --accent: #0b6e6a;
+  --accent-text: #0b6e6a;
+  --accent-on-dark: #3fb8a9;
+  --dark: #0e1517;
+  --dark-2: #182124;
+  --on-dark: #eceff0;
+  --on-dark-muted: #a0a8ab;
+  --rule-dark: #2b3538;
   --sans: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --wrap: 1320px;
@@ -112,7 +113,7 @@ em { font-style: normal; color: var(--accent); }
 .strip-label { color: var(--muted); margin: 0; }
 .strip ul { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .strip li { font-size: 15px; color: var(--ink-2); }
-.strip li::before { content: ""; display: inline-block; width: 5px; height: 5px; background: #a9a69c; margin-right: 10px; vertical-align: middle; }
+.strip li::before { content: ""; display: inline-block; width: 5px; height: 5px; background: #9aa3a7; margin-right: 10px; vertical-align: middle; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 
 /* sections */
@@ -141,7 +142,7 @@ em { font-style: normal; color: var(--accent); }
 .flow-svg { width: 100%; max-width: 460px; height: auto; display: block; }
 .flow-path { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 5; }
 .packet { fill: var(--accent); }
-.dot { fill: #cfccc2; }
+.dot { fill: #c3cacd; }
 .node-box { fill: var(--bg); stroke: var(--ink); stroke-width: 1.2; transition: fill .25s, stroke .25s; }
 .node-dots { transition: opacity .25s; }
 .node-icon { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -183,7 +184,7 @@ em { font-style: normal; color: var(--accent); }
 .sc-tabs { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .sc-tabs button { background: none; border: 0; color: var(--on-dark-muted); cursor: pointer; font: 500 15px/1.3 var(--sans); min-height: 48px; padding: 12px 0; display: inline-flex; gap: 8px; align-items: center; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .sc-tabs button:hover { color: var(--on-dark); }
-.sc-tabs button[aria-selected="true"] { color: var(--on-dark); border-bottom-color: var(--accent); }
+.sc-tabs button[aria-selected="true"] { color: var(--on-dark); border-bottom-color: var(--accent-on-dark); }
 .sc-device { display: flex; align-self: center; border: 1px solid var(--rule-dark); border-radius: 999px; padding: 3px; margin-bottom: 12px; }
 .sc-device button { background: none; border: 0; color: var(--on-dark-muted); cursor: pointer; font: 500 14px var(--sans); min-height: 36px; padding: 6px 16px; border-radius: 999px; }
 .sc-device button[aria-pressed="true"] { background: var(--on-dark); color: var(--dark); }
@@ -229,7 +230,7 @@ em { font-style: normal; color: var(--accent); }
 /* principles */
 .principles ol { margin-top: 40px; border-top: 1px solid var(--rule-dark); }
 .principles li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--rule-dark); }
-.principles li .mono { color: var(--accent); padding-top: 12px; }
+.principles li .mono { color: var(--accent-on-dark); padding-top: 12px; }
 .principles li p { margin: 0; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -.035em; font-weight: 500; max-width: 22em; color: var(--on-dark); }
 
 /* about */
@@ -271,8 +272,8 @@ em { font-style: normal; color: var(--accent); }
 .contact-notes p:last-child { font-size: 15px; color: var(--ink-2); margin: 0; }
 .contact-form { display: grid; gap: 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: clamp(20px, 3vw, 32px); }
 .field label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
-.field input, .field textarea, .field select { width: 100%; min-height: 48px; padding: 12px 14px; background: #fff; color: var(--ink); border: 1px solid #8e8b82; border-radius: 4px; font: 400 16px/1.4 var(--sans); }
-.field input::placeholder { color: #6f6c64; }
+.field input, .field textarea, .field select { width: 100%; min-height: 48px; padding: 12px 14px; background: #fff; color: var(--ink); border: 1px solid #858d91; border-radius: 4px; font: 400 16px/1.4 var(--sans); }
+.field input::placeholder { color: #646b70; }
 .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
 .field [aria-invalid="true"] { border-color: #b3261e; border-width: 2px; }
 .form-error { color: #b3261e; font-weight: 500; margin: 0; }
@@ -349,3 +350,4 @@ a.work-media, a.hero-work { text-decoration: none; }
 .contact-lead { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; letter-spacing: -.01em; max-width: 24em; margin: 0; }
 .contact-cta:empty { display: none; }
 .contact-lead + .contact-notes { margin-top: 32px; }
+.sec-dark .sq { background: var(--accent-on-dark); }
