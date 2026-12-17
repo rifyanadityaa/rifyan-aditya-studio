@@ -42,7 +42,8 @@ for (const p of projects) {
 }
 const featured = projects.find((p) => p.featured) || projects[0];
 
-if (!site.contact.whatsapp) warnings.push("Nomor WhatsApp belum diisi (content/site.json > contact.whatsapp). Tombol WhatsApp diarahkan ke bagian Kontak.");
+// Tanpa nomor WhatsApp, semua tombol kontak mengarah ke form di bagian Kontak.
+const HAS_WA = Boolean((site.contact.whatsapp || "").replace(/\D/g, ""));
 if (!site.contact.email) warnings.push("Email belum diisi (content/site.json > contact.email).");
 if ((site.packages || []).some((p) => p.draft)) warnings.push("Masih ada paket harga berstatus draft (content/site.json > packages).");
 
@@ -177,7 +178,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
       <ol class="menu-list">${NAV.map(([id, text], i) => `<li><a href="/#${id}"><span class="mono">${pad(i + 1)}</span>${esc(text)}</a></li>`).join("")}</ol>
       <div class="menu-side">
         ${label("Cara tercepat")}
-        <a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a>
+        ${HAS_WA ? `<a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a>` : `<a class="pill" href="/#kontak">Isi form kontak <span aria-hidden="true">→</span></a>`}
         ${site.contact.email ? `<a class="menu-mail" href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a>` : ""}
       </div>
     </div>
@@ -195,7 +196,7 @@ ${body}
       ${site.contact.linkedin ? `<li><a href="${esc(site.contact.linkedin)}" rel="me noopener" target="_blank">LinkedIn</a></li>` : ""}
       ${site.contact.threads ? `<li><a href="${esc(site.contact.threads)}" rel="me noopener" target="_blank">Threads</a></li>` : ""}
       ${site.contact.instagram ? `<li><a href="${esc(site.contact.instagram)}" rel="me noopener" target="_blank">Instagram</a></li>` : ""}
-      <li><a ${waAttrs()}>WhatsApp</a></li>
+      ${HAS_WA ? `<li><a ${waAttrs()}>WhatsApp</a></li>` : `<li><a href="/#kontak">Form kontak</a></li>`}
     </ul>
     <p class="foot-small mono">&copy; <span data-year>${new Date().getFullYear()}</span> ${esc(site.owner)} · Tanpa testimoni, klien, atau angka yang dikarang.</p>
   </div>
@@ -260,7 +261,7 @@ function renderHome() {
         <p class="lead">${esc(h.lead)}</p>
         <div class="actions">
           <a class="pill" href="#karya">Lihat karya <span aria-hidden="true">↓</span></a>
-          <a class="pill pill-outline" ${waAttrs()}>Ngobrol via WhatsApp <span aria-hidden="true">→</span></a>
+          <a class="pill pill-outline" ${waAttrs()}>${HAS_WA ? "Ngobrol via WhatsApp" : "Ceritakan kebutuhan Anda"} <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <a class="hero-work" href="/karya/${f.slug}/" aria-label="Case study ${esc(f.name)}">
@@ -441,9 +442,10 @@ function renderHome() {
     <div class="contact-grid">
       <div class="contact-info">
         <div class="contact-cta">
-          <a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a>
+          ${HAS_WA ? `<a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a>` : ""}
           ${site.contact.email ? `<a class="pill pill-outline" href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a><button class="copy mono" type="button" data-copy="${esc(site.contact.email)}">Salin alamat</button>` : ""}
         </div>
+        ${!HAS_WA && !site.contact.email ? `<p class="contact-lead">Isi form di samping. Saya membaca setiap pesan sendiri dan membalas lewat kontak yang Anda tulis.</p>` : ""}
         <div class="contact-notes">
           <div><p class="mono">Yang perlu dikirim</p><p>Bidang usaha, pekerjaan yang paling banyak makan waktu, dan target waktu Anda. Dua paragraf sudah cukup.</p></div>
           <div><p class="mono">Setelah itu</p><p>Balasan maksimal 2 hari kerja, berisi pertanyaan lanjutan atau jadwal ngobrol 30 menit. Bahasa Indonesia, online.</p></div>
@@ -454,7 +456,7 @@ function renderHome() {
         <p class="hp"><label>Jangan diisi <input name="alamat-web" tabindex="-1" autocomplete="off"></label></p>
         <div class="field"><label for="f-nama">Nama</label><input id="f-nama" name="nama" autocomplete="name" required></div>
         <div class="field"><label for="f-bisnis">Nama & bidang usaha</label><input id="f-bisnis" name="bisnis" autocomplete="organization" required placeholder="Contoh: CV Maju Teknik, supplier sparepart"></div>
-        <div class="field"><label for="f-kontak">WhatsApp atau email</label><input id="f-kontak" name="kontak" required autocomplete="email"></div>
+        <div class="field"><label for="f-kontak">Email atau nomor yang bisa dihubungi</label><input id="f-kontak" name="kontak" required autocomplete="email"></div>
         <div class="field"><label for="f-layanan">Yang dibutuhkan</label><select id="f-layanan" name="layanan"><option value="">Belum tahu, ingin diskusi</option>${site.packages.map((p) => `<option>${esc(p.name)}</option>`).join("")}</select></div>
         <div class="field"><label for="f-pesan">Ceritakan prosesnya</label><textarea id="f-pesan" name="pesan" rows="4" required></textarea></div>
         <p class="form-error" role="alert" hidden>Lengkapi kolom yang ditandai.</p>
@@ -555,7 +557,7 @@ function renderCase(p, idx) {
       <h2>Punya bisnis di bidang serupa?</h2>
       <p>Saya bisa membuat versi yang sesuai dengan produk, harga, dan cara kerja tim Anda.</p>
       <div class="actions">
-        <a class="pill" ${waAttrs(`Halo Rifyan, saya sudah melihat project ${p.name} di website Anda. Saya ingin diskusi untuk bisnis saya: ...`)}>${ICON.wa}<span>Diskusi via WhatsApp</span></a>
+        ${HAS_WA ? `<a class="pill" ${waAttrs(`Halo Rifyan, saya sudah melihat project ${p.name} di website Anda. Saya ingin diskusi untuk bisnis saya: ...`)}>${ICON.wa}<span>Diskusi via WhatsApp</span></a>` : `<a class="pill" href="/#kontak">Ceritakan bisnis Anda <span aria-hidden="true">→</span></a>`}
         ${projects.length > 1 ? `<a class="pill pill-outline" href="/karya/${next.slug}/">Project berikutnya: ${esc(next.name)} <span aria-hidden="true">→</span></a>` : `<a class="pill pill-outline" href="/#layanan">Lihat layanan & harga <span aria-hidden="true">→</span></a>`}
       </div>
     </div>
@@ -603,8 +605,8 @@ write("index.html", renderHome());
 projects.forEach((p, i) => write(`karya/${p.slug}/index.html`, renderCase(p, i)));
 write("terima-kasih/index.html", simplePage({
   pathname: "/terima-kasih/", title: "Pesan terkirim", heading: "Pesan Anda sudah <em>terkirim.</em>",
-  text: "Terima kasih. Saya akan membalas lewat WhatsApp atau email yang Anda tulis. Bila mendesak, langsung chat WhatsApp saja.",
-  links: `<a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a><a class="pill pill-outline" href="/">Kembali ke beranda</a>`,
+  text: "Terima kasih. Saya akan membalas lewat kontak yang Anda tulis, maksimal 2 hari kerja.",
+  links: `<a class="pill" href="/">Kembali ke beranda</a><a class="pill pill-outline" href="/#karya">Lihat karya</a>`,
 }).replace("<head>", '<head>\n<meta name="robots" content="noindex">'));
 write("404.html", simplePage({
   pathname: "/404.html", title: "Halaman tidak ditemukan", heading: "Halaman ini <em>tidak ada.</em>",

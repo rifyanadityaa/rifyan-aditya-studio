@@ -8,7 +8,7 @@
   "description": "Website dan aplikasi web untuk UMKM, supplier industri, rental, dan trading di Indonesia. Dibangun oleh Rifyan Aditya, berlatar belakang operasional, inventory, dan teknik otomasi elektro.",
   "contact": {
     "whatsapp": "",
-    "whatsappMessage": "Halo Rifyan, saya ingin diskusi tentang website atau aplikasi untuk bisnis saya. Nama bisnis: ... Bidang usaha: ... Yang ingin dirapikan: ...",
+    "whatsappMessage": "",
     "email": "",
     "linkedin": "https://www.linkedin.com/in/rifyanaditya",
     "threads": "",
@@ -24,7 +24,7 @@
   "process": [
     {
       "title": "Cerita singkat",
-      "text": "Kirim lewat WhatsApp: bidang usaha Anda dan pekerjaan yang paling banyak makan waktu. Dua paragraf sudah cukup.",
+      "text": "Isi form singkat di bagian Kontak: bidang usaha Anda dan pekerjaan yang paling banyak makan waktu. Dua paragraf sudah cukup.",
       "out": "Balasan maksimal 2 hari kerja"
     },
     {

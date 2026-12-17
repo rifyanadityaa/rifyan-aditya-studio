@@ -346,3 +346,6 @@ ol.cs-list > li::before { counter-increment: c; content: counter(c, decimal-lead
 .simple h1 { font-size: clamp(44px, 6.8vw, 96px); line-height: 1; letter-spacing: -.05em; margin-bottom: 24px; }
 .row .tags, .work-text .tags { align-self: start; align-items: flex-start; }
 a.work-media, a.hero-work { text-decoration: none; }
+.contact-lead { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; letter-spacing: -.01em; max-width: 24em; margin: 0; }
+.contact-cta:empty { display: none; }
+.contact-lead + .contact-notes { margin-top: 32px; }
