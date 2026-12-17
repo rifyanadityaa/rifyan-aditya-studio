@@ -129,8 +129,10 @@ for (const p of projects) {
 
 // ---------- layout ----------
 const NAV = [
-  ["karya", "Karya"], ["layanan", "Layanan"], ["proses", "Proses"], ["harga", "Harga"], ["tentang", "Tentang"], ["faq", "FAQ"],
+  ["karya", "Karya"], ["alur", "Masalah yang saya bantu"], ["layanan", "Layanan & harga"], ["proses", "Cara kerja"], ["tentang", "Tentang"], ["faq", "FAQ"], ["kontak", "Kontak"],
 ];
+
+const label = (text, cls = "") => `<p class="label${cls ? " " + cls : ""}"><span class="sq" aria-hidden="true"></span>${esc(text)}</p>`;
 
 function layout({ title, description, pathname, ogImage, body, jsonld, bodyClass = "" }) {
   const canonical = SITE_URL + pathname;
@@ -151,11 +153,11 @@ function layout({ title, description, pathname, ogImage, body, jsonld, bodyClass
 <meta property="og:image" content="${og}">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2EFE7">
+<meta name="theme-color" content="#EEEDE8">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="${CSS_FILE}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
 <script src="${JS_FILE}" defer></script>
@@ -164,15 +166,22 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#konten">Langsung ke konten</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="mark" href="/">
-      <span class="mark-name">Rifyan Aditya</span> <span class="mark-studio">Studio</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" class="nav" aria-label="Navigasi utama">
-      <ul>${NAV.map(([id, label]) => `<li><a href="/#${id}">${label}</a></li>`).join("")}</ul>
-      <a class="btn btn-small" ${waAttrs()}>${ICON.wa}<span>Diskusi via WhatsApp</span></a>
-    </nav>
+    <a class="mark" href="/"><span class="mark-box" aria-hidden="true">RA</span><span class="mark-name">Rifyan Aditya <span class="mark-studio">Studio</span></span></a>
+    <div class="head-actions">
+      <a class="pill pill-outline pill-small head-cta" ${waAttrs()}>Ngobrol dulu</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-text">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
+    </div>
   </div>
+  <nav id="menu" class="menu" aria-label="Navigasi utama" hidden>
+    <div class="wrap menu-grid">
+      <ol class="menu-list">${NAV.map(([id, text], i) => `<li><a href="/#${id}"><span class="mono">${pad(i + 1)}</span>${esc(text)}</a></li>`).join("")}</ol>
+      <div class="menu-side">
+        ${label("Cara tercepat")}
+        <a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a>
+        ${site.contact.email ? `<a class="menu-mail" href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a>` : ""}
+      </div>
+    </div>
+  </nav>
 </header>
 <main id="konten">
 ${body}
@@ -180,15 +189,15 @@ ${body}
 <footer class="site-foot">
   <div class="wrap foot-row">
     <p class="foot-name">${esc(site.name)}</p>
-    <p>${esc(site.role)}. ${esc(site.contact.location)}.</p>
+    <p class="foot-role">${esc(site.role)} · ${esc(site.contact.location)}</p>
     <ul class="foot-links">
-      ${site.contact.email ? `<li><a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></li>` : ""}
+      ${site.contact.email ? `<li><a href="mailto:${esc(site.contact.email)}">Email</a></li>` : ""}
       ${site.contact.linkedin ? `<li><a href="${esc(site.contact.linkedin)}" rel="me noopener" target="_blank">LinkedIn</a></li>` : ""}
       ${site.contact.threads ? `<li><a href="${esc(site.contact.threads)}" rel="me noopener" target="_blank">Threads</a></li>` : ""}
       ${site.contact.instagram ? `<li><a href="${esc(site.contact.instagram)}" rel="me noopener" target="_blank">Instagram</a></li>` : ""}
       <li><a ${waAttrs()}>WhatsApp</a></li>
     </ul>
-    <p class="foot-small">&copy; <span data-year>${new Date().getFullYear()}</span> ${esc(site.owner)}. Tidak ada testimoni, klien, atau angka yang dikarang di website ini.</p>
+    <p class="foot-small mono">&copy; <span data-year>${new Date().getFullYear()}</span> ${esc(site.owner)} · Tanpa testimoni, klien, atau angka yang dikarang.</p>
   </div>
 </footer>
 </body>
@@ -196,72 +205,115 @@ ${body}
 `;
 }
 
-const secHead = (n, label, title, id, extra = "") => `
-  <header class="sec-head">
-    <p class="sec-label"><span class="num">${pad(n)}</span>${esc(label)}</p>
-    <h2 id="${id}-title">${title}</h2>
-    ${extra}
-  </header>`;
-
 function browserFrame(p, file, alt, url, opts) {
-  return `<figure class="frame-browser"><div class="frame-bar" aria-hidden="true"><span>${esc(host(url || ""))}</span></div>${img(p, file, alt, opts)}</figure>`;
+  return `<figure class="frame-browser"><div class="frame-bar" aria-hidden="true"><i></i><span>${esc(host(url || ""))}</span></div>${img(p, file, alt, opts)}</figure>`;
 }
 const phoneFrame = (p, file, alt, opts) => `<figure class="frame-phone">${img(p, file, alt, opts)}</figure>`;
+
+const secHead = (n, text, title, id, note = "") => `
+  <header class="sec-head">
+    ${label(`${pad(n)} · ${text}`)}
+    <h2 id="${id}-title">${title}</h2>
+    ${note ? `<p class="sec-note">${note}</p>` : ""}
+  </header>`;
+
+// Diagram alur bisnis: 5 titik dari "ditemukan" sampai "laporan".
+const FLOW_ICONS = [
+  '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
+  '<path d="M4 5h16v11H10l-6 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+  '<path d="M5 5h14v15H5z"/><path d="M8.5 10.5l2 2 4.5-4.5M8.5 16h7"/>',
+  '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+];
+function flowSvg(stages) {
+  const pos = [[110, 60], [330, 160], [110, 260], [330, 360], [220, 460]];
+  const nodes = stages.map((s, i) => {
+    const [x, y] = pos[i];
+    return `<g class="node node-${i + 1}" transform="translate(${x - 80} ${y - 34})">
+      <rect class="node-box" width="160" height="68" rx="3"/>
+      <rect class="node-dots" x="1" y="1" width="158" height="66" rx="2" fill="url(#dots)"/>
+      <g class="node-icon" transform="translate(16 22)">${FLOW_ICONS[i]}</g>
+      <text class="node-num" x="52" y="28">${pad(i + 1)}</text>
+      <text class="node-key" x="52" y="48">${esc(s.key)}</text>
+    </g>`;
+  }).join("");
+  return `<svg class="flow-svg" viewBox="0 0 440 520" role="img" aria-label="Diagram alur bisnis: ${stages.map((s) => esc(s.key)).join(", ")}" data-active="0">
+    <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" class="dot"/></pattern></defs>
+    <path id="flow-path" class="flow-path" d="M110 60 V160 H330 V260 H110 V360 H330 V460 H220"/>
+    <circle class="packet" r="5"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#flow-path"/></animateMotion></circle>
+    ${nodes}
+  </svg>`;
+}
 
 // ---------- home ----------
 function renderHome() {
   const h = site.hero;
+  const f = featured;
+
   const hero = `
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <p class="eyebrow">${esc(h.eyebrow)}</p>
     <h1 id="hero-title">${esc(h.titleBefore)} <em>${esc(h.titleEmphasis)}</em></h1>
-    <div class="hero-foot">
-      <p class="lead">${esc(h.lead)}</p>
-      <div class="actions">
-        <a class="btn" ${waAttrs()}>${ICON.wa}<span>Diskusi via WhatsApp</span></a>
-        <a class="link-arrow" href="#karya">Lihat karya ${ICON.right}</a>
-      </div>
-    </div>
-    <dl class="facts">
-      ${h.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}
-    </dl>
-  </div>
-</section>`;
-
-  const f = featured;
-  const work = `
-<section id="karya" class="sec" aria-labelledby="karya-title">
-  <div class="wrap">
-    ${secHead(1, "Karya terpilih", "Project yang bisa Anda buka dan coba sendiri.", "karya",
-      `<p class="sec-note">${Object.values(TYPE_LABEL).filter((t, i) => i < 2).map((t) => esc(t.long)).join("<br>")}</p>`)}
-    <article class="feature" style="--p-accent:${esc(f.accent || "#17160F")}">
-      <a class="feature-media" href="/karya/${f.slug}/" tabindex="-1" aria-hidden="true">
-        ${browserFrame(f, f.cover, "", f.liveUrl)}
-        ${f.coverMobile ? phoneFrame(f, f.coverMobile, "") : ""}
-      </a>
-      <div class="feature-text">
-        <p class="tag tag-${esc(f.type)}">${esc(typeOf(f).short)}</p>
-        <h3><a href="/karya/${f.slug}/">${esc(f.fullName || f.name)}</a></h3>
-        <p>${esc(f.summary)}</p>
-        <dl class="meta-mini">
-          <div><dt>Industri</dt><dd>${esc(f.industry)}</dd></div>
-          <div><dt>Tahun</dt><dd>${esc(f.year)}</dd></div>
-          <div><dt>Status</dt><dd>${esc(f.status)}</dd></div>
-        </dl>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        ${label(h.eyebrow, "label-live")}
+        <p class="lead">${esc(h.lead)}</p>
         <div class="actions">
-          <a class="btn" href="/karya/${f.slug}/">Baca case study ${ICON.right}</a>
-          ${f.liveUrl ? `<a class="link-arrow" href="${esc(f.liveUrl)}" target="_blank" rel="noopener">Buka demo ${ICON.arrow}<span class="sr">(tab baru)</span></a>` : ""}
+          <a class="pill" href="#karya">Lihat karya <span aria-hidden="true">↓</span></a>
+          <a class="pill pill-outline" ${waAttrs()}>Ngobrol via WhatsApp <span aria-hidden="true">→</span></a>
         </div>
       </div>
-    </article>
-    ${projects.length > 1 ? `
-    <ol class="work-index">
-      ${projects.map((p, i) => `<li><a href="/karya/${p.slug}/" style="--p-accent:${esc(p.accent || "#17160F")}">
-        <span class="wi-num">${pad(i + 1)}</span><span class="wi-name">${esc(p.name)}</span>
-        <span class="wi-ind">${esc(p.industry)}</span><span class="wi-type">${esc(typeOf(p).short)}</span><span class="wi-year">${esc(p.year)}</span>
-      </a></li>`).join("")}
-    </ol>` : ""}
+      <a class="hero-work" href="/karya/${f.slug}/" aria-label="Case study ${esc(f.name)}">
+        ${browserFrame(f, f.cover, "", f.liveUrl, { lazy: false })}
+        ${f.coverMobile ? phoneFrame(f, f.coverMobile, "", { lazy: false }) : ""}
+        <span class="hero-work-cap mono">${pad(1)} · ${esc(f.name)} · ${esc(typeOf(f).short)} <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </div>
+  ${site.industries?.length ? `<div class="strip"><div class="wrap strip-row"><p class="mono strip-label">Untuk bisnis seperti</p><ul>${site.industries.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>` : ""}
+</section>`;
+
+  const fl = site.flow;
+  const flow = fl ? `
+<section id="alur" class="sec" aria-labelledby="alur-title">
+  <div class="wrap">
+    ${secHead(1, "Masalah yang saya bantu", esc(fl.title), "alur", esc(fl.note))}
+    <div class="flow">
+      <div class="flow-visual">${flowSvg(fl.stages)}</div>
+      <ol class="flow-steps">
+        ${fl.stages.map((s, i) => `<li class="flow-step" data-step="${i + 1}">
+          <p class="mono flow-k"><span>${pad(i + 1)}</span> ${esc(s.key)}</p>
+          <p class="flow-problem">${esc(s.problem)}</p>
+          <p class="flow-fix"><span class="mono">Solusi</span>${esc(s.fix)}</p>
+          <p class="mono flow-svc">${esc(s.service)}</p>
+        </li>`).join("")}
+      </ol>
+    </div>
+  </div>
+</section>` : "";
+
+  const work = `
+<section id="karya" class="sec sec-panel" aria-labelledby="karya-title">
+  <div class="wrap">
+    ${secHead(2, "Karya terpilih", "Website yang bisa Anda buka dan coba sendiri.", "karya", `${esc(TYPE_LABEL.concept.long)} ${esc(TYPE_LABEL.client.long)}`)}
+    <div class="works">
+      ${projects.map((p, i) => `
+      <article class="work${p === f ? " work-featured" : ""}" style="--p-accent:${esc(p.accent || "#111110")}">
+        <div class="work-meta mono">
+          <span>${pad(i + 1)} · ${esc(typeOf(p).short)}</span>
+          ${p.liveUrl ? `<a href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(host(p.liveUrl))} ↗<span class="sr"> (tab baru)</span></a>` : ""}
+        </div>
+        <div class="work-body">
+          <div class="work-text">
+            <h3><a href="/karya/${p.slug}/">${esc(p.fullName || p.name)}</a></h3>
+            <p>${esc(p.summary)}</p>
+            <ul class="tags">${[p.industry, ...(p.category || "").split(/,\s*/)].filter(Boolean).slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+            <a class="arrow-link" href="/karya/${p.slug}/">Baca case study <span aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-media" href="/karya/${p.slug}/" tabindex="-1" aria-hidden="true">${browserFrame(p, p.showcase?.[3]?.desktop || p.cover, "", p.liveUrl)}</a>
+        </div>
+      </article>`).join("")}
+    </div>
   </div>
 </section>`;
 
@@ -269,11 +321,11 @@ function renderHome() {
   const showcase = sc.length ? `
 <section id="showcase" class="sec sec-dark" aria-labelledby="showcase-title">
   <div class="wrap">
-    ${secHead(2, `Di dalam ${f.name}`, `${sc.length} layar yang dilihat calon pelanggan, dari pencarian sampai permintaan penawaran.`, "showcase")}
+    ${secHead(3, `Di dalam ${f.name}`, `${sc.length} layar yang dilihat calon pelanggan, dari pencarian sampai permintaan penawaran.`, "showcase")}
     <div class="showcase" data-showcase>
       <div class="sc-controls">
         <div class="sc-tabs" role="tablist" aria-label="Layar ${esc(f.name)}">
-          ${sc.map((s, i) => `<button type="button" role="tab" id="sc-tab-${i}" aria-controls="sc-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="num">${pad(i + 1)}</span>${esc(s.label)}</button>`).join("")}
+          ${sc.map((s, i) => `<button type="button" role="tab" id="sc-tab-${i}" aria-controls="sc-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="mono">${pad(i + 1)}</span>${esc(s.label)}</button>`).join("")}
         </div>
         <div class="sc-device" role="group" aria-label="Ukuran layar">
           <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
@@ -289,81 +341,92 @@ function renderHome() {
         <p class="sc-caption">${esc(s.caption)}</p>
       </div>`).join("")}
       <div class="actions">
-        ${f.liveUrl ? `<a class="btn btn-light" href="${esc(f.liveUrl)}" target="_blank" rel="noopener">Coba demo langsung ${ICON.arrow}<span class="sr">(tab baru)</span></a>` : ""}
-        <a class="link-arrow" href="/karya/${f.slug}/">Baca case study ${ICON.right}</a>
+        ${f.liveUrl ? `<a class="pill pill-light" href="${esc(f.liveUrl)}" target="_blank" rel="noopener">Coba demo langsung <span aria-hidden="true">↗</span><span class="sr"> (tab baru)</span></a>` : ""}
+        <a class="pill pill-outline-light" href="/karya/${f.slug}/">Baca case study <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
 </section>` : "";
 
-  const services = `
-<section id="layanan" class="sec" aria-labelledby="layanan-title">
+  const roles = site.roles ? `
+<section id="peran" class="sec" aria-labelledby="peran-title">
   <div class="wrap">
-    ${secHead(3, "Layanan", "Yang bisa saya kerjakan untuk bisnis Anda.", "layanan")}
-    <ol class="services">
-      ${site.services.map((s, i) => `<li>
-        <span class="num">${pad(i + 1)}</span>
-        <h3>${esc(s.title)}</h3>
-        <p class="svc-for">${esc(s.for)}</p>
-        <ul class="svc-deliver">${s.deliver.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+    ${secHead(4, "Satu orang, tiga peran", "Anda bicara dengan orang yang sama dari awal sampai website online.", "peran")}
+    <ol class="rows">
+      ${site.roles.map((r, i) => `<li class="row">
+        <span class="mono row-num">${pad(i + 1)}</span>
+        <div class="row-title"><h3>${esc(r.title)}</h3><p class="mono">${esc(r.sub)}</p></div>
+        <p class="row-text">${esc(r.text)}</p>
+        <ul class="tags">${r.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       </li>`).join("")}
     </ol>
+  </div>
+</section>` : "";
+
+  const offers = `
+<section id="layanan" class="sec sec-panel" aria-labelledby="layanan-title">
+  <div class="wrap">
+    ${secHead(5, "Layanan & harga", "Pilih format. Harga awal tertulis, bukan \"hubungi kami\".", "layanan")}
+    <ol class="offers">
+      ${site.packages.map((p, i) => `<li class="offer${p.highlight ? " is-hl" : ""}">
+        <p class="mono offer-meta">${pad(i + 1)} · ${esc(p.time)}${p.revisions ? ` · Revisi ${esc(p.revisions)}` : ""}</p>
+        <div class="offer-main">
+          <h3>${esc(p.name)}${p.highlight ? ` <span class="badge mono">Setara TUMPU</span>` : ""}</h3>
+          <p>${esc(p.desc || p.for)}</p>
+          <p class="offer-scope">${esc(p.scope)}</p>
+        </div>
+        <p class="offer-price"><span class="mono">Mulai</span>${esc(p.price)}</p>
+      </li>`).join("")}
+    </ol>
+    <p class="fine">${esc(site.pricingNote)}</p>
   </div>
 </section>`;
 
   const process = `
-<section id="proses" class="sec sec-tint" aria-labelledby="proses-title">
+<section id="proses" class="sec" aria-labelledby="proses-title">
   <div class="wrap">
-    ${secHead(4, "Cara kerja", "Lima langkah, dari obrolan pertama sampai website online.", "proses")}
+    ${secHead(6, "Cara kerja", "Mulai kecil. Tidak ada yang dibangun sebelum jelas apa yang diukur.", "proses")}
     <ol class="steps">
       ${site.process.map((s, i) => `<li>
-        <p class="step-top"><span class="num">${pad(i + 1)}</span><span class="step-time">${esc(s.time)}</span></p>
+        <p class="mono step-n">Langkah ${pad(i + 1)}</p>
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.text)}</p>
+        ${s.out ? `<p class="mono step-out">→ ${esc(s.out)}</p>` : ""}
       </li>`).join("")}
     </ol>
   </div>
 </section>`;
 
-  const pricing = `
-<section id="harga" class="sec" aria-labelledby="harga-title">
+  const principles = site.principles ? `
+<section class="sec sec-dark principles" aria-labelledby="prinsip-title">
   <div class="wrap">
-    ${secHead(5, "Harga", "Harga awal yang jelas sebelum Anda menghubungi saya.", "harga")}
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel paket dan harga">
-      <table class="pricing">
-        <thead><tr><th scope="col">Paket</th><th scope="col">Cocok untuk</th><th scope="col">Yang dikerjakan</th><th scope="col">Waktu</th><th scope="col">Revisi</th><th scope="col" class="num-col">Mulai dari</th></tr></thead>
-        <tbody>
-          ${site.packages.map((p) => `<tr${p.highlight ? ' class="is-hl"' : ""}>
-            <th scope="row">${esc(p.name)}${p.highlight ? '<span class="hl-note">Setara TUMPU</span>' : ""}</th>
-            <td>${esc(p.for)}</td><td>${esc(p.scope)}</td><td>${esc(p.time)}</td><td>${esc(p.revisions)}</td>
-            <td class="num-col price">${esc(p.price)}</td></tr>`).join("")}
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">${esc(site.pricingNote)}</p>
+    ${label("Tiga pegangan di setiap project", "label-dark")}
+    <h2 id="prinsip-title" class="sr">Prinsip kerja</h2>
+    <ol>${site.principles.map((t, i) => `<li><span class="mono">${pad(i + 1)}</span><p>${esc(t)}</p></li>`).join("")}</ol>
   </div>
-</section>`;
+</section>` : "";
 
   const a = site.about;
   const about = `
 <section id="tentang" class="sec" aria-labelledby="tentang-title">
   <div class="wrap">
-    ${secHead(6, "Tentang", esc(a.title || site.owner), "tentang")}
+    ${secHead(7, "Tentang", esc(a.title), "tentang")}
     <div class="about">
-      <blockquote class="pull"><p>${esc(a.quote)}</p></blockquote>
-      <div class="about-text">
-        ${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
-        <h3 class="label">Yang saya pakai</h3>
-        <ul class="inline-list">${a.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-      </div>
+      <div class="about-text">${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+      <dl class="facts">${(a.facts || []).map((x) => `<div><dt class="mono">${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join("")}</dl>
     </div>
+    ${a.experience?.length ? `
+    <div class="exp">
+      ${label("Pengalaman")}
+      <ol class="exp-list">${a.experience.map((e) => `<li><span class="mono">${esc(e.period)}</span><strong>${esc(e.role)}</strong><span>${esc(e.org)}</span></li>`).join("")}</ol>
+    </div>` : ""}
   </div>
 </section>`;
 
   const faq = `
-<section id="faq" class="sec sec-tint" aria-labelledby="faq-title">
+<section id="faq" class="sec sec-panel" aria-labelledby="faq-title">
   <div class="wrap">
-    ${secHead(7, "FAQ", "Pertanyaan yang biasanya muncul sebelum mulai.", "faq")}
+    ${secHead(8, "FAQ", "Pertanyaan yang biasanya muncul sebelum mulai.", "faq")}
     <div class="faq">
       ${site.faq.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("")}
     </div>
@@ -371,15 +434,20 @@ function renderHome() {
 </section>`;
 
   const contact = `
-<section id="kontak" class="sec sec-contact" aria-labelledby="kontak-title">
+<section id="kontak" class="sec contact" aria-labelledby="kontak-title">
   <div class="wrap">
-    <p class="sec-label"><span class="num">08</span>Kontak</p>
-    <h2 id="kontak-title" class="contact-title">Ceritakan proses yang ingin Anda <em>rapikan.</em></h2>
+    ${label("09 · Kontak")}
+    <h2 id="kontak-title" class="contact-title">Punya proses yang ingin dirapikan? <em>Ceritakan.</em></h2>
     <div class="contact-grid">
-      <div class="contact-direct">
-        <p>Cara tercepat adalah WhatsApp. Ceritakan bidang usaha Anda dan pekerjaan apa yang paling banyak makan waktu. Saya balas dengan pertanyaan lanjutan atau jadwal ngobrol 30 menit.</p>
-        <a class="btn" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a>
-        ${site.contact.email ? `<p class="contact-alt">atau email <a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></p>` : ""}
+      <div class="contact-info">
+        <div class="contact-cta">
+          <a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a>
+          ${site.contact.email ? `<a class="pill pill-outline" href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a><button class="copy mono" type="button" data-copy="${esc(site.contact.email)}">Salin alamat</button>` : ""}
+        </div>
+        <div class="contact-notes">
+          <div><p class="mono">Yang perlu dikirim</p><p>Bidang usaha, pekerjaan yang paling banyak makan waktu, dan target waktu Anda. Dua paragraf sudah cukup.</p></div>
+          <div><p class="mono">Setelah itu</p><p>Balasan maksimal 2 hari kerja, berisi pertanyaan lanjutan atau jadwal ngobrol 30 menit. Bahasa Indonesia, online.</p></div>
+        </div>
       </div>
       <form class="contact-form" name="kontak" method="POST" action="/terima-kasih/" data-netlify="true" netlify-honeypot="alamat-web" novalidate>
         <input type="hidden" name="form-name" value="kontak">
@@ -387,9 +455,10 @@ function renderHome() {
         <div class="field"><label for="f-nama">Nama</label><input id="f-nama" name="nama" autocomplete="name" required></div>
         <div class="field"><label for="f-bisnis">Nama & bidang usaha</label><input id="f-bisnis" name="bisnis" autocomplete="organization" required placeholder="Contoh: CV Maju Teknik, supplier sparepart"></div>
         <div class="field"><label for="f-kontak">WhatsApp atau email</label><input id="f-kontak" name="kontak" required autocomplete="email"></div>
-        <div class="field"><label for="f-pesan">Apa yang ingin dirapikan?</label><textarea id="f-pesan" name="pesan" rows="4" required></textarea></div>
+        <div class="field"><label for="f-layanan">Yang dibutuhkan</label><select id="f-layanan" name="layanan"><option value="">Belum tahu, ingin diskusi</option>${site.packages.map((p) => `<option>${esc(p.name)}</option>`).join("")}</select></div>
+        <div class="field"><label for="f-pesan">Ceritakan prosesnya</label><textarea id="f-pesan" name="pesan" rows="4" required></textarea></div>
         <p class="form-error" role="alert" hidden>Lengkapi kolom yang ditandai.</p>
-        <button class="btn" type="submit">Kirim ${ICON.right}</button>
+        <button class="pill" type="submit">Kirim cerita <span aria-hidden="true">→</span></button>
         <p class="fine">Data hanya dipakai untuk membalas pesan Anda.</p>
       </form>
     </div>
@@ -402,7 +471,7 @@ function renderHome() {
     name: site.name,
     description: site.description,
     url: SITE_URL + "/",
-    founder: { "@type": "Person", name: site.owner, jobTitle: site.role },
+    founder: { "@type": "Person", name: site.owner, jobTitle: site.role, ...(site.contact.linkedin ? { sameAs: [site.contact.linkedin] } : {}) },
     areaServed: "ID",
   };
 
@@ -410,7 +479,7 @@ function renderHome() {
     title: `${site.name} | ${site.role}`,
     description: site.description,
     pathname: "/",
-    body: hero + work + showcase + services + process + pricing + about + faq + contact,
+    body: hero + flow + work + showcase + roles + offers + process + principles + about + faq + contact,
     jsonld,
     bodyClass: "page-home",
   });
@@ -421,9 +490,9 @@ function renderCase(p, idx) {
   const t = typeOf(p);
   const next = projects[(idx + 1) % projects.length];
   let n = 0;
-  const block = (label, html) => `
+  const block = (title, html) => `
     <section class="cs-block">
-      <h2 class="cs-label"><span class="num">${pad(++n)}</span>${esc(label)}</h2>
+      ${label(`${pad(++n)} · ${title}`)}
       <div class="cs-body">${html}</div>
     </section>`;
 
@@ -437,21 +506,21 @@ function renderCase(p, idx) {
       </div>`).join("");
 
   const body = `
-<article class="case" style="--p-accent:${esc(p.accent || "#17160F")};--p-accent-ink:${esc(p.accentInk || "#fff")}">
+<article class="case" style="--p-accent:${esc(p.accent || "#111110")}">
   <header class="cs-head">
     <div class="wrap">
-      <a class="link-arrow back" href="/#karya">${ICON.left} Semua karya</a>
-      <p class="tag tag-${esc(p.type)}">${esc(t.short)}</p>
+      <a class="arrow-link back" href="/#karya"><span aria-hidden="true">←</span> Semua karya</a>
+      ${label(`${t.short} · ${p.year}`)}
       <h1>${esc(p.fullName || p.name)}</h1>
       <p class="lead">${esc(p.summary)}</p>
       ${p.type === "concept" ? `<p class="concept-note"><strong>Concept project.</strong> Perusahaan, produk, dan harga di dalamnya fiktif. Dibuat untuk menunjukkan solusi bagi industri ${esc(p.industry.toLowerCase())}.</p>` : ""}
       <dl class="cs-meta">
-        <div><dt>Industri</dt><dd>${esc(p.industry)}</dd></div>
-        <div><dt>Kategori</dt><dd>${esc(p.category)}</dd></div>
-        <div><dt>Tahun</dt><dd>${esc(p.year)}</dd></div>
-        <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
-        ${p.liveUrl ? `<div><dt>Live demo</dt><dd><a href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(host(p.liveUrl))} ${ICON.arrow}<span class="sr">(tab baru)</span></a></dd></div>` : ""}
-        ${p.repo ? `<div><dt>Repository</dt><dd>${p.repo.url ? `<a href="${esc(p.repo.url)}" target="_blank" rel="noopener">${esc(p.repo.label)}</a>` : esc(p.repo.label)}</dd></div>` : ""}
+        <div><dt class="mono">Industri</dt><dd>${esc(p.industry)}</dd></div>
+        <div><dt class="mono">Kategori</dt><dd>${esc(p.category)}</dd></div>
+        <div><dt class="mono">Status</dt><dd>${esc(p.status)}</dd></div>
+        ${p.liveUrl ? `<div><dt class="mono">Live demo</dt><dd><a href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(host(p.liveUrl))} ↗<span class="sr"> (tab baru)</span></a></dd></div>` : ""}
+        ${p.repo ? `<div><dt class="mono">Repository</dt><dd>${p.repo.url ? `<a href="${esc(p.repo.url)}" target="_blank" rel="noopener">${esc(p.repo.label)}</a>` : esc(p.repo.label)}</dd></div>` : ""}
+        <div><dt class="mono">Tahun</dt><dd>${esc(p.year)}</dd></div>
       </dl>
     </div>
   </header>
@@ -469,8 +538,8 @@ function renderCase(p, idx) {
     ${p.journey ? block("Alur pengguna", `<ol class="cs-journey">${p.journey.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`) : ""}
   </div>
   ${gallery ? `<section class="cs-gallery sec-dark" aria-labelledby="galeri-title"><div class="wrap">
-    <h2 class="cs-label" id="galeri-title"><span class="num">${pad(++n)}</span>Tampilan desktop & mobile</h2>
-    <p class="cs-gallery-note">Screenshot asli dari website demo, diambil pada lebar layar 1440px dan 390px.</p>
+    ${label(`${pad(++n)} · Tampilan desktop & mobile`, "label-dark")}
+    <h2 id="galeri-title" class="cs-gallery-title">Screenshot asli dari website demo, lebar layar 1440px dan 390px.</h2>
     ${gallery}
     ${p.fullPage ? `<div class="cs-full"><p class="cs-caption"><strong>Beranda utuh.</strong> Gulir di dalam bingkai untuk melihat seluruh halaman.</p><div class="cs-full-scroll" tabindex="0" role="region" aria-label="Screenshot beranda utuh, bisa digulir">${img(p, p.fullPage, `${p.name}: seluruh halaman beranda`)}</div></div>` : ""}
   </div></section>` : ""}
@@ -486,8 +555,8 @@ function renderCase(p, idx) {
       <h2>Punya bisnis di bidang serupa?</h2>
       <p>Saya bisa membuat versi yang sesuai dengan produk, harga, dan cara kerja tim Anda.</p>
       <div class="actions">
-        <a class="btn" ${waAttrs(`Halo Rifyan, saya sudah melihat project ${p.name} di website Anda. Saya ingin diskusi untuk bisnis saya: ...`)}>${ICON.wa}<span>Diskusi via WhatsApp</span></a>
-        ${projects.length > 1 ? `<a class="link-arrow" href="/karya/${next.slug}/">Project berikutnya: ${esc(next.name)} ${ICON.right}</a>` : `<a class="link-arrow" href="/#layanan">Lihat layanan ${ICON.right}</a>`}
+        <a class="pill" ${waAttrs(`Halo Rifyan, saya sudah melihat project ${p.name} di website Anda. Saya ingin diskusi untuk bisnis saya: ...`)}>${ICON.wa}<span>Diskusi via WhatsApp</span></a>
+        ${projects.length > 1 ? `<a class="pill pill-outline" href="/karya/${next.slug}/">Project berikutnya: ${esc(next.name)} <span aria-hidden="true">→</span></a>` : `<a class="pill pill-outline" href="/#layanan">Lihat layanan & harga <span aria-hidden="true">→</span></a>`}
       </div>
     </div>
   </section>
@@ -535,12 +604,12 @@ projects.forEach((p, i) => write(`karya/${p.slug}/index.html`, renderCase(p, i))
 write("terima-kasih/index.html", simplePage({
   pathname: "/terima-kasih/", title: "Pesan terkirim", heading: "Pesan Anda sudah <em>terkirim.</em>",
   text: "Terima kasih. Saya akan membalas lewat WhatsApp atau email yang Anda tulis. Bila mendesak, langsung chat WhatsApp saja.",
-  links: `<a class="btn" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a><a class="link-arrow" href="/">Kembali ke beranda ${ICON.right}</a>`,
+  links: `<a class="pill" ${waAttrs()}>${ICON.wa}<span>Chat WhatsApp</span></a><a class="pill pill-outline" href="/">Kembali ke beranda</a>`,
 }).replace("<head>", '<head>\n<meta name="robots" content="noindex">'));
 write("404.html", simplePage({
   pathname: "/404.html", title: "Halaman tidak ditemukan", heading: "Halaman ini <em>tidak ada.</em>",
   text: "Link yang Anda buka mungkin salah ketik atau sudah dipindahkan.",
-  links: `<a class="btn" href="/">Ke beranda ${ICON.right}</a><a class="link-arrow" href="/#karya">Lihat karya ${ICON.right}</a>`,
+  links: `<a class="pill" href="/">Ke beranda</a><a class="pill pill-outline" href="/#karya">Lihat karya</a>`,
 }).replace("<head>", '<head>\n<meta name="robots" content="noindex">'));
 
 const today = new Date().toISOString().slice(0, 10);

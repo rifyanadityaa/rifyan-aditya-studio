@@ -16,106 +16,36 @@
     "location": "Indonesia, kerja remote"
   },
   "hero": {
-    "eyebrow": "Website & aplikasi web untuk bisnis",
-    "titleBefore": "Saya membangun website dan aplikasi web untuk bisnis yang masih berjalan di",
-    "titleEmphasis": "chat, Excel, dan kertas.",
-    "lead": "Latar belakang saya business development, sales, dan analisis komersial. Karena itu setiap project saya mulai dari proses bisnis Anda: dari mana calon pelanggan datang, pertanyaan apa yang terus berulang, dan pekerjaan apa yang masih dicatat manual.",
-    "facts": [
-      {
-        "label": "Untuk",
-        "value": "UMKM, supplier industri, rental alat, trading, bisnis jasa"
-      },
-      {
-        "label": "Lokasi",
-        "value": "Indonesia, kerja remote"
-      },
-      {
-        "label": "Cara kerja",
-        "value": "Kode ditulis dengan bantuan AI (Claude), lalu dicek dan dites sebelum diserahkan"
-      }
-    ]
+    "eyebrow": "Menerima project baru · UMKM & bisnis B2B",
+    "titleBefore": "Dari chat dan Excel, menjadi website yang",
+    "titleEmphasis": "bekerja.",
+    "lead": "Saya Rifyan Aditya. Latar belakang saya business development dan analisis komersial. Saya membangun website dan aplikasi web untuk UMKM, supplier industri, rental, dan trading, dimulai dari cara bisnis Anda mendapat dan melayani pelanggan."
   },
-  "services": [
-    {
-      "title": "Company profile & katalog produk",
-      "for": "Bisnis yang setiap hari ditanya \"ada barang apa, harganya berapa?\" lewat WhatsApp.",
-      "deliver": [
-        "Halaman produk atau unit dengan spesifikasi dan harga",
-        "Tombol WhatsApp yang otomatis menyebut produk yang ditanyakan",
-        "SEO dasar agar muncul di Google"
-      ]
-    },
-    {
-      "title": "Landing page promosi",
-      "for": "Kampanye, produk baru, atau iklan Meta/Google yang butuh satu halaman tujuan yang jelas.",
-      "deliver": [
-        "Satu halaman dengan satu tujuan",
-        "Form atau tombol WhatsApp",
-        "Siap dipasang tracking iklan"
-      ]
-    },
-    {
-      "title": "Form penawaran & booking",
-      "for": "Bisnis yang menerima permintaan harga atau jadwal dengan data yang sering tidak lengkap.",
-      "deliver": [
-        "Form terstruktur dengan validasi",
-        "Kalkulator estimasi harga bila relevan",
-        "Notifikasi ke email atau WhatsApp"
-      ]
-    },
-    {
-      "title": "Aplikasi web internal",
-      "for": "Tim yang mengelola order, stok, atau jadwal di spreadsheet yang dipakai banyak orang.",
-      "deliver": [
-        "Pencatatan data dengan akses login",
-        "Laporan dan dashboard yang dipakai untuk keputusan",
-        "Bisa dibuka di HP"
-      ]
-    },
-    {
-      "title": "Otomasi proses bisnis",
-      "for": "Pekerjaan yang mengetik ulang data yang sama dari form ke Excel, lalu ke WhatsApp.",
-      "deliver": [
-        "Alur otomatis antara form, Google Sheets, email, dan WhatsApp",
-        "Pengingat dan rekap terjadwal",
-        "Dokumentasi alur yang bisa dibaca tim"
-      ]
-    },
-    {
-      "title": "Pemeliharaan website",
-      "for": "Website yang sudah jalan dan perlu diperbarui rutin tanpa merekrut staf IT.",
-      "deliver": [
-        "Update konten, produk, dan harga",
-        "Cek form, link, dan kecepatan setiap bulan",
-        "Backup dan laporan singkat"
-      ]
-    }
-  ],
   "process": [
     {
+      "title": "Cerita singkat",
+      "text": "Kirim lewat WhatsApp: bidang usaha Anda dan pekerjaan yang paling banyak makan waktu. Dua paragraf sudah cukup.",
+      "out": "Balasan maksimal 2 hari kerja"
+    },
+    {
       "title": "Ngobrol 30 menit",
-      "time": "Gratis",
-      "text": "Anda ceritakan proses yang berjalan sekarang. Saya akan bertanya soal angka: berapa chat masuk per hari, pertanyaan apa yang paling sering, di mana data dicatat."
+      "text": "Gratis. Saya bertanya soal angka: berapa chat masuk per hari, pertanyaan apa yang berulang, di mana data dicatat.",
+      "out": "Ringkasan kebutuhan 1 halaman"
     },
     {
-      "title": "Ringkasan & penawaran tertulis",
-      "time": "1 sampai 3 hari",
-      "text": "Anda menerima ringkasan kebutuhan, ruang lingkup, harga, jadwal, dan daftar hal yang tidak termasuk. Tidak ada biaya tersembunyi."
+      "title": "Penawaran tertulis",
+      "text": "Ruang lingkup, harga, jadwal, jumlah revisi, dan daftar hal yang tidak termasuk.",
+      "out": "Tidak ada biaya tersembunyi"
     },
     {
-      "title": "Desain & demo awal",
-      "time": "Sesuai jadwal",
-      "text": "Saya kirim link demo yang bisa Anda buka di HP, bukan hanya gambar. Masukan Anda dicatat sebagai revisi."
-    },
-    {
-      "title": "Pengembangan & revisi",
-      "time": "Sesuai jadwal",
-      "text": "Fitur dibangun dan dites: form, tombol, tampilan mobile, kecepatan. Jumlah revisi sesuai penawaran."
+      "title": "Demo & revisi",
+      "text": "Link demo yang bisa Anda buka di HP, bukan sekadar gambar. Setiap form dan tombol dites.",
+      "out": "Website yang sudah dites"
     },
     {
       "title": "Serah terima",
-      "time": "1 hari",
-      "text": "Website online di domain Anda, akun hosting atas nama Anda, ditambah panduan singkat cara memakai dan merawatnya."
+      "text": "Online di domain Anda, akun hosting atas nama Anda.",
+      "out": "Panduan pemakaian dan perawatan"
     }
   ],
   "pricingNote": "Harga \"mulai dari\" belum termasuk domain. Aplikasi web custom dihitung setelah diskusi. Angka pasti ditulis di penawaran. Pembayaran: 50% di awal, 50% sebelum website online.",
@@ -126,7 +56,8 @@
       "time": "1 sampai 2 minggu",
       "revisions": "2 putaran",
       "price": "Rp1.500.000",
-      "for": "Promosi produk atau kampanye iklan"
+      "for": "Promosi produk atau kampanye iklan",
+      "desc": "Satu halaman untuk satu tujuan: promosi produk, kampanye, atau iklan."
     },
     {
       "name": "Company profile",
@@ -134,7 +65,8 @@
       "time": "2 sampai 3 minggu",
       "revisions": "2 putaran",
       "price": "Rp3.000.000",
-      "for": "Bisnis yang butuh kredibilitas online"
+      "for": "Bisnis yang butuh kredibilitas online",
+      "desc": "Kredibilitas online untuk bisnis yang selama ini hanya punya Instagram atau kartu nama."
     },
     {
       "name": "Katalog produk",
@@ -142,7 +74,8 @@
       "time": "3 sampai 4 minggu",
       "revisions": "2 putaran",
       "price": "Rp4.500.000",
-      "for": "Supplier, rental, dan trading dengan banyak produk"
+      "for": "Supplier, rental, dan trading dengan banyak produk",
+      "desc": "Untuk bisnis yang setiap hari ditanya \"ada barang apa, harganya berapa?\"."
     },
     {
       "name": "Booking & penawaran",
@@ -151,7 +84,8 @@
       "revisions": "3 putaran",
       "price": "Rp8.500.000",
       "for": "Bisnis yang menerima permintaan harga atau jadwal",
-      "highlight": true
+      "highlight": true,
+      "desc": "Katalog ditambah kalkulator estimasi dan form penawaran, seperti TUMPU."
     },
     {
       "name": "Dashboard",
@@ -159,7 +93,8 @@
       "time": "2 sampai 3 minggu",
       "revisions": "2 putaran",
       "price": "Rp3.000.000",
-      "for": "Pemilik yang ingin melihat angka penjualan tanpa membuka banyak file"
+      "for": "Pemilik yang ingin melihat angka penjualan tanpa membuka banyak file",
+      "desc": "Angka penjualan dan operasional dalam satu layar, dari Google Sheets."
     },
     {
       "name": "Otomasi",
@@ -167,7 +102,8 @@
       "time": "1 sampai 2 minggu",
       "revisions": "2 putaran",
       "price": "Rp2.000.000",
-      "for": "Data yang diketik ulang antar aplikasi"
+      "for": "Data yang diketik ulang antar aplikasi",
+      "desc": "Data tidak lagi diketik ulang dari form ke Excel ke WhatsApp."
     },
     {
       "name": "Pemeliharaan",
@@ -175,26 +111,34 @@
       "time": "Per bulan",
       "revisions": "Sesuai paket",
       "price": "Rp350.000/bulan",
-      "for": "Website yang sudah online"
+      "for": "Website yang sudah online",
+      "desc": "Update konten, cek form dan link setiap bulan, backup."
     }
   ],
   "about": {
-    "title": "Dari business development ke membangun website.",
+    "title": "Dari ruang rapat bisnis ke membangun website.",
     "paragraphs": [
-      "Saya Rifyan Aditya. Sebagian besar karier saya ada di business development, product development, sales, analisis komersial, dan perbaikan operasional.",
-      "Pekerjaan itu membuat saya terbiasa dengan pertanyaan seperti: kenapa calon pelanggan berhenti membalas, kenapa membuat penawaran butuh tiga hari, kenapa data penjualan tersebar di lima file berbeda. Website yang baik menjawab pertanyaan semacam itu, bukan sekadar terlihat bagus.",
-      "Sejak 2026 saya membangun website dan aplikasi web dengan bantuan AI. AI mempercepat penulisan kode. Keputusan tentang apa yang perlu dibangun, dan pengecekan apakah semuanya benar-benar berjalan, tetap saya kerjakan sendiri.",
-      "Studio ini masih baru. Semua karya di halaman ini adalah pekerjaan saya sendiri dan diberi label apa adanya."
+      "Halo, saya Rifyan. Sebagian besar karier saya ada di business development, product development, sales, analisis komersial, dan perbaikan operasional.",
+      "Pekerjaan itu membuat saya terbiasa dengan pertanyaan seperti: kenapa calon pelanggan berhenti membalas, kenapa membuat penawaran butuh tiga hari, kenapa data penjualan tersebar di lima file. Sekarang saya menjawab pertanyaan itu dengan membangun websitenya sendiri.",
+      "Saya menulis kode dengan bantuan AI. Keputusan tentang apa yang perlu dibangun, dan pengecekan apakah semuanya benar-benar berjalan, tetap saya kerjakan sendiri. Studio ini masih baru, dan semua karya di sini diberi label apa adanya."
     ],
-    "quote": "Saya mulai dari proses bisnisnya, baru kemudian dari tampilannya.",
-    "skills": [
-      "Business process mapping",
-      "Product requirement",
-      "Analisis komersial",
-      "HTML, CSS, JavaScript",
-      "Netlify",
-      "GitHub",
-      "AI-assisted development (Claude)"
+    "facts": [
+      {
+        "label": "Latar belakang",
+        "value": "Business development · Product · Sales · Analisis komersial"
+      },
+      {
+        "label": "Fokus",
+        "value": "Website & aplikasi web untuk UMKM dan B2B"
+      },
+      {
+        "label": "Alat kerja",
+        "value": "Claude · GitHub · Netlify · HTML, CSS, JavaScript"
+      },
+      {
+        "label": "Cara kerja",
+        "value": "Remote, seluruh Indonesia · Bahasa Indonesia"
+      }
     ]
   },
   "faq": [
@@ -226,5 +170,88 @@
       "q": "Apakah kode dan website menjadi milik saya?",
       "a": "Ya. Kode, domain, dan akun hosting atas nama Anda. Anda bebas melanjutkan dengan developer lain kapan pun."
     }
+  ],
+  "industries": [
+    "Rental alat & mesin",
+    "Supplier industri",
+    "Trading & distributor",
+    "Bisnis jasa",
+    "Bengkel & workshop",
+    "Toko bahan bangunan",
+    "Klinik & layanan kesehatan",
+    "Katering & F&B"
+  ],
+  "flow": {
+    "title": "Lima titik di mana bisnis biasanya kehilangan waktu dan pelanggan.",
+    "note": "Setiap titik punya solusi digitalnya sendiri. Scroll untuk melihat satu per satu.",
+    "stages": [
+      {
+        "key": "Ditemukan",
+        "problem": "Calon pelanggan mencari di Google dan tidak menemukan Anda, atau hanya menemukan akun Instagram.",
+        "fix": "Website company profile atau katalog yang muncul di pencarian dan terlihat bisa dipercaya.",
+        "service": "Company profile · Katalog"
+      },
+      {
+        "key": "Bertanya",
+        "problem": "Pertanyaan yang sama dijawab berulang setiap hari: ada barang apa, harganya berapa.",
+        "fix": "Harga dan spesifikasi tertera. Tombol WhatsApp langsung menyebut produk yang ditanyakan.",
+        "service": "Katalog produk"
+      },
+      {
+        "key": "Penawaran",
+        "problem": "Penawaran disusun manual, makan waktu berhari-hari, dan datanya sering kurang.",
+        "fix": "Kalkulator estimasi dan form penawaran yang mewajibkan data penting sejak awal.",
+        "service": "Booking & penawaran"
+      },
+      {
+        "key": "Order",
+        "problem": "Order dan jadwal tersebar di chat, buku, dan beberapa file Excel.",
+        "fix": "Satu tempat pencatatan, dengan notifikasi otomatis ke orang yang perlu tahu.",
+        "service": "Otomasi · Aplikasi web"
+      },
+      {
+        "key": "Laporan",
+        "problem": "Pemilik baru tahu angka penjualan di akhir bulan, setelah direkap manual.",
+        "fix": "Dashboard yang diperbarui dari data yang sudah tercatat.",
+        "service": "Dashboard"
+      }
+    ]
+  },
+  "roles": [
+    {
+      "title": "Business analyst",
+      "sub": "Sebelum ada kode",
+      "text": "Memetakan proses, mencari di mana waktu dan calon pelanggan hilang, lalu menulis kebutuhan yang jelas dan bisa diukur.",
+      "tags": [
+        "Process mapping",
+        "Requirement",
+        "Analisis komersial"
+      ]
+    },
+    {
+      "title": "Designer & developer",
+      "sub": "Saat membangun",
+      "text": "Merancang tampilan untuk calon pelanggan Anda, membangun dengan bantuan AI (Claude), lalu mengetes setiap tombol, form, dan tampilan mobile.",
+      "tags": [
+        "UI/UX",
+        "HTML · CSS · JS",
+        "Netlify"
+      ]
+    },
+    {
+      "title": "Partner setelah online",
+      "sub": "Setelah serah terima",
+      "text": "Memperbarui konten, mengecek form dan kecepatan, dan menambah fitur saat bisnis berkembang.",
+      "tags": [
+        "Pemeliharaan",
+        "Otomasi",
+        "Dashboard"
+      ]
+    }
+  ],
+  "principles": [
+    "Website dinilai dari pertanyaan pelanggan yang dijawabnya, bukan dari animasinya.",
+    "Tidak ada testimoni, klien, atau angka yang dikarang. Di website Anda, maupun di website saya.",
+    "Kode, domain, dan akun atas nama Anda. Anda bebas pindah developer kapan pun."
   ]
 }
