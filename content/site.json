@@ -118,15 +118,14 @@
       "text": "Website online di domain Anda, akun hosting atas nama Anda, ditambah panduan singkat cara memakai dan merawatnya."
     }
   ],
-  "pricingNote": "DRAFT, menunggu persetujuan. Harga \"mulai dari\" belum termasuk domain. Angka pasti ditulis di penawaran setelah diskusi. Pembayaran: 50% di awal, 50% sebelum website online.",
+  "pricingNote": "Harga \"mulai dari\" belum termasuk domain. Aplikasi web custom dihitung setelah diskusi. Angka pasti ditulis di penawaran. Pembayaran: 50% di awal, 50% sebelum website online.",
   "packages": [
     {
       "name": "Landing page",
       "scope": "1 halaman, form atau WhatsApp, SEO dasar",
       "time": "1 sampai 2 minggu",
       "revisions": "2 putaran",
-      "price": "Rp2.000.000",
-      "draft": true,
+      "price": "Rp1.500.000",
       "for": "Promosi produk atau kampanye iklan"
     },
     {
@@ -134,8 +133,7 @@
       "scope": "Sampai 6 halaman, WhatsApp, SEO dasar, setup domain",
       "time": "2 sampai 3 minggu",
       "revisions": "2 putaran",
-      "price": "Rp3.500.000",
-      "draft": true,
+      "price": "Rp3.000.000",
       "for": "Bisnis yang butuh kredibilitas online"
     },
     {
@@ -144,7 +142,6 @@
       "time": "3 sampai 4 minggu",
       "revisions": "2 putaran",
       "price": "Rp4.500.000",
-      "draft": true,
       "for": "Supplier, rental, dan trading dengan banyak produk"
     },
     {
@@ -153,7 +150,6 @@
       "time": "5 sampai 6 minggu",
       "revisions": "3 putaran",
       "price": "Rp8.500.000",
-      "draft": true,
       "for": "Bisnis yang menerima permintaan harga atau jadwal",
       "highlight": true
     },
@@ -163,7 +159,6 @@
       "time": "2 sampai 3 minggu",
       "revisions": "2 putaran",
       "price": "Rp3.000.000",
-      "draft": true,
       "for": "Pemilik yang ingin melihat angka penjualan tanpa membuka banyak file"
     },
     {
@@ -171,18 +166,8 @@
       "scope": "Per alur kerja, misalnya form ke Google Sheets ke notifikasi",
       "time": "1 sampai 2 minggu",
       "revisions": "2 putaran",
-      "price": "Rp2.500.000",
-      "draft": true,
+      "price": "Rp2.000.000",
       "for": "Data yang diketik ulang antar aplikasi"
-    },
-    {
-      "name": "Aplikasi web",
-      "scope": "Ditentukan setelah discovery",
-      "time": "Setelah discovery",
-      "revisions": "Sesuai penawaran",
-      "price": "Berdasarkan diskusi",
-      "draft": true,
-      "for": "Proses internal: order, stok, jadwal"
     },
     {
       "name": "Pemeliharaan",
@@ -190,7 +175,6 @@
       "time": "Per bulan",
       "revisions": "Sesuai paket",
       "price": "Rp350.000/bulan",
-      "draft": true,
       "for": "Website yang sudah online"
     }
   ],
