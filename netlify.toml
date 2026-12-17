@@ -23,3 +23,5 @@
   for = "/karya/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Form kontak memakai Netlify Forms: aktifkan "Form detection" di Manage > Forms.
