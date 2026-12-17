@@ -118,7 +118,7 @@
   "about": {
     "title": "Dari gudang, data stok, dan lantai produksi ke membangun website.",
     "paragraphs": [
-      "Halo, saya Rifyan. Saya lulusan Teknik Otomasi Elektro ITS, dan sekarang bekerja sebagai Parts Analyst di industri forklift dan material handling di Jakarta.",
+      "Halo, saya Rifyan. Saya lulusan Teknik Otomasi Elektro ITS, dan sekarang bekerja sebagai Parts Analyst di Traktor Nusantara, Jakarta, untuk lini forklift dan material handling.",
       "Pekerjaan saya sehari-hari: merencanakan stok suku cadang, menjaga master data dan katalog part tetap akurat, memprediksi kebutuhan dari data penjualan, dan memilah barang yang lambat atau tidak bergerak. Sebelumnya saya mengelola aset perusahaan dan proyek panel surya, serta menjalani management trainee di pabrik air minum kemasan.",
       "Dari situ saya melihat masalah yang sama berulang: data tersebar di banyak file, katalog sulit dicari, laporan dibuat manual. Itu yang sekarang saya bantu rapikan lewat website dan aplikasi web.",
       "Saya menulis kode dengan bantuan AI. Keputusan tentang apa yang perlu dibangun, dan pengecekan apakah semuanya benar-benar berjalan, tetap saya kerjakan sendiri. Studio ini masih baru, dan semua karya di sini diberi label apa adanya."
@@ -126,7 +126,7 @@
     "facts": [
       {
         "label": "Pekerjaan sekarang",
-        "value": "Parts Analyst, industri forklift & material handling"
+        "value": "Parts Analyst, Traktor Nusantara (forklift & material handling)"
       },
       {
         "label": "Keahlian",
@@ -153,13 +153,13 @@
       {
         "period": "Mar 2026 – sekarang",
         "role": "Parts Analyst",
-        "org": "Distributor forklift & material handling, Jakarta",
+        "org": "Traktor Nusantara, Jakarta",
         "desc": "Perencanaan stok suku cadang, master data & katalog part, forecasting dari data unit dan penjualan."
       },
       {
         "period": "Sep 2024 – Feb 2026",
         "role": "Administration & Asset Management",
-        "org": "Perusahaan yang sama, Jakarta",
+        "org": "Traktor Nusantara, Jakarta",
         "desc": "Inventaris aset, pelaporan, koordinasi pengadaan, proyek instalasi panel surya (PLTS) di kantor cabang."
       },
       {
