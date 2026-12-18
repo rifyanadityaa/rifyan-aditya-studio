@@ -118,7 +118,7 @@ const JS_FILE = `/assets/main.${hash(js)}.js`;
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 fs.writeFileSync(path.join(OUT, CSS_FILE), css);
 fs.writeFileSync(path.join(OUT, JS_FILE), js);
-for (const f of ["favicon.svg", "og.png", "foto-rifyan-640.webp", "foto-rifyan-1000.webp"]) {
+for (const f of ["favicon.svg", "og.png", "foto-rifyan-320.webp", "foto-rifyan-640.webp"]) {
   if (fs.existsSync(path.join(ROOT, "src", f))) fs.copyFileSync(path.join(ROOT, "src", f), path.join(OUT, "assets", f));
 }
 for (const p of projects) {
@@ -419,8 +419,8 @@ function renderHome() {
       <div class="about-text">${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
       <div class="about-side">
         ${a.photo ? `<figure class="portrait">
-          <div class="portrait-img"><img src="/assets/${esc(a.photo.file)}-1000.webp" srcset="/assets/${esc(a.photo.file)}-640.webp 640w, /assets/${esc(a.photo.file)}-1000.webp 1000w" sizes="(max-width: 860px) 90vw, 440px" width="1000" height="1250" alt="${esc(a.photo.alt)}" loading="lazy" decoding="async"></div>
-          <figcaption class="mono"><span>${esc(a.photo.caption)}</span><span>${esc(a.photo.place || "")}</span></figcaption>
+          <img src="/assets/${esc(a.photo.file)}-320.webp" srcset="/assets/${esc(a.photo.file)}-320.webp 320w, /assets/${esc(a.photo.file)}-640.webp 640w" sizes="144px" width="320" height="400" alt="${esc(a.photo.alt)}" loading="lazy" decoding="async">
+          <figcaption><strong>${esc(site.owner)}</strong><span>${esc(site.role)}</span><span class="mono">${esc(a.photo.place || "")}</span></figcaption>
         </figure>` : ""}
         <dl class="facts">${(a.facts || []).map((x) => `<div><dt class="mono">${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join("")}</dl>
       </div>
