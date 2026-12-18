@@ -192,7 +192,14 @@
         "org": "PT PLN UPT Probolinggo",
         "desc": "Pemeliharaan trafo, sistem kontrol, analisis data."
       }
-    ]
+    ],
+    "photo": {
+      "_catatan": "Foto ada di folder src/. Ganti file dengan nama yang sama untuk memperbarui.",
+      "file": "foto-rifyan",
+      "alt": "Foto Rifyan Aditya, tersenyum, memakai jas navy dan kemeja putih di depan dinding putih dengan tanaman monstera.",
+      "caption": "Rifyan Aditya",
+      "place": "Jakarta"
+    }
   },
   "faq": [
     {
