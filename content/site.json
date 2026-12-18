@@ -20,7 +20,7 @@
     "titleBefore": "Dari chat dan Excel, menjadi website yang",
     "titleEmphasis": "bekerja.",
     "lead": "Saya Rifyan Aditya. Sehari-hari saya bekerja di operasional: mengelola inventory, master data, dan aset perusahaan. Saya tahu bagaimana katalog, stok, dan penawaran yang berantakan memperlambat bisnis. Sekarang saya membangun website dan aplikasi web untuk merapikannya.",
-    "showWork": false,
+    "showWork": true,
     "focusLabel": "Fokus saat ini",
     "focus": [
       {
@@ -101,7 +101,7 @@
       "price": "Rp8.500.000",
       "for": "Bisnis yang menerima permintaan harga atau jadwal",
       "highlight": true,
-      "desc": "Katalog ditambah kalkulator estimasi dan form penawaran, seperti TUMPU."
+      "desc": "Katalog ditambah kalkulator estimasi dan form penawaran, seperti RUAS."
     },
     {
       "name": "Dashboard",
@@ -229,7 +229,7 @@
     },
     {
       "q": "Apakah memakai template?",
-      "a": "Tidak. Desain dibuat sesuai bisnis dan calon pelanggan Anda. Bandingkan TUMPU dengan website ini: dua identitas visual yang berbeda."
+      "a": "Tidak. Desain dibuat sesuai bisnis dan calon pelanggan Anda. Bandingkan RUAS, TUMPU, dan website ini: tiga identitas visual yang berbeda."
     },
     {
       "q": "Bagaimana sistem pembayaran?",

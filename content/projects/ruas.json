@@ -1,0 +1,141 @@
+{
+  "_catatan": "Satu file = satu project. Screenshot ada di folder content/projects/ruas/.",
+  "slug": "ruas",
+  "order": 1,
+  "featured": true,
+  "published": true,
+  "name": "RUAS",
+  "fullName": "RUAS, website distributor besi & baja",
+  "type": "concept",
+  "industry": "Distributor besi & bahan bangunan",
+  "category": "Katalog harga & permintaan penawaran B2B",
+  "year": "2026",
+  "status": "Live demo",
+  "accent": "#C8431F",
+  "accentInk": "#18213A",
+  "summary": "Website katalog untuk distributor besi: berat dan harga contoh tertera per ukuran, pembeli menyusun satu daftar kebutuhan proyek, lalu admin menerimanya dalam satu pesan yang lengkap.",
+  "overview": "RUAS (PT Ruas Logam Prima) adalah distributor besi dan baja fiktif dengan gudang di Bekasi. Website ini saya buat sebagai contoh untuk distributor dan toko besi sungguhan: bagaimana permintaan harga yang biasanya datang sepotong-sepotong lewat WhatsApp bisa masuk sebagai satu daftar yang rapi, lengkap dengan ukuran, jumlah, total berat, dan lokasi kirim.",
+  "problems": [
+    "Permintaan harga masuk lewat WhatsApp tanpa format: ukuran, tebal, jumlah, atau lokasi kirim sering tidak disebut.",
+    "Admin harus bolak-balik bertanya sebelum bisa menyusun penawaran, sehingga balasan lambat dan pembeli pindah ke toko lain.",
+    "Banyak website distributor hanya menulis \"Hubungi kami\" di setiap produk, tanpa berat atau perkiraan harga.",
+    "Pembeli sulit memperkirakan total berat, armada, dan ongkos kirim untuk satu proyek."
+  ],
+  "users": [
+    {
+      "who": "Kontraktor & mandor",
+      "need": "Daftar besi untuk satu proyek, cepat, dari HP di lapangan."
+    },
+    {
+      "who": "Purchasing proyek",
+      "need": "Berat, harga contoh, dan total untuk membandingkan supplier."
+    },
+    {
+      "who": "Pemilik distributor / toko besi",
+      "need": "Permintaan yang sudah lengkap, supaya admin langsung bisa membuat penawaran."
+    }
+  ],
+  "solution": "Satu website statis yang ringan dengan 43 ukuran dalam 8 kategori, dari besi beton sampai wiremesh. Setiap ukuran menampilkan panjang, berat, stok, dan harga contoh. Pembeli menambahkan beberapa ukuran ke daftar penawaran, melihat total berat, saran armada, dan status gratis ongkir, lalu mengirim semuanya sekaligus lewat formulir atau satu pesan WhatsApp.",
+  "features": [
+    {
+      "title": "Katalog dengan berat & harga",
+      "text": "Filter kategori, pencarian seperti \"D13\" atau \"WF 200\", dan filter ready stock. Berat per batang tertulis jelas."
+    },
+    {
+      "title": "Mau bangun apa?",
+      "text": "Pilih jenis pekerjaan (rumah, kanopi, rangka atap, gudang), katalog langsung menampilkan ukuran yang biasa dipakai."
+    },
+    {
+      "title": "Daftar penawaran",
+      "text": "Banyak ukuran dalam satu daftar, dengan total berat, subtotal harga contoh, saran armada, dan gratis ongkir per area. Tersimpan di browser."
+    },
+    {
+      "title": "Kirim sekali",
+      "text": "Lewat formulir atau WhatsApp, dalam satu pesan terformat. Admin tidak perlu bertanya ulang."
+    },
+    {
+      "title": "Kalkulator berat",
+      "text": "Enam profil: besi beton, hollow, pipa, siku, kanal C, dan plat. Rumus ditampilkan, hasilnya bisa masuk ke daftar."
+    },
+    {
+      "title": "Siap dibuka di HP",
+      "text": "Tata letak mobile dan tombol yang nyaman untuk jari, karena pembeli sering memesan dari lokasi proyek."
+    }
+  ],
+  "journey": [
+    "Pembeli mencari ukuran atau memilih jenis pekerjaan di beranda.",
+    "Katalog menampilkan ukuran yang cocok, lengkap dengan berat, stok, dan harga contoh.",
+    "Ia mengisi jumlah batang dan menambahkan beberapa ukuran ke daftar penawaran.",
+    "Di daftar, total berat, saran armada, dan ongkos kirim per area langsung terlihat.",
+    "Admin menerima satu permintaan lengkap lewat formulir atau satu pesan WhatsApp, lalu membalas dengan penawaran resmi."
+  ],
+  "stack": [
+    {
+      "name": "HTML, CSS, JavaScript",
+      "why": "Tanpa framework dan tanpa database, halaman ringan dan mudah dirawat."
+    },
+    {
+      "name": "Netlify",
+      "why": "Hosting gratis untuk tahap demo, ditambah Netlify Forms untuk permintaan penawaran."
+    },
+    {
+      "name": "Satu file data",
+      "why": "Harga per kg, ukuran, stok, dan area kirim diubah di satu file. Harga per batang dihitung otomatis."
+    }
+  ],
+  "testing": [
+    "Diuji otomatis di layar desktop (1366px) dan HP (390px): semua halaman tampil tanpa error JavaScript.",
+    "Skenario lengkap: 2 ukuran dari katalog dan 1 dari kalkulator, total 3,87 ton. Subtotal, saran armada, dan gratis ongkir area Bekasi dicek benar.",
+    "Validasi formulir: isian wajib ditandai saat kosong. Isi pesan WhatsApp terformat dicek baris per baris."
+  ],
+  "design": [
+    "Navy tua dan oranye bata. Oranye dipakai hemat, hanya untuk aksi dan angka penting.",
+    "Huruf judul Bricolage Grotesque yang tegas, teks DM Sans yang mudah dibaca, dan angka berat yang rapi untuk dibandingkan.",
+    "Ikon penampang profil (bulat, WF, kanal C, siku, hollow) dibuat sendiri, bukan foto stok, karena perusahaan fiktif tidak punya foto gudang asli.",
+    "Identitas visual dibuat berbeda dari TUMPU, supaya terlihat bahwa desain mengikuti bisnisnya, bukan template.",
+    "Tanpa testimoni dan tanpa angka klien. Label \"Website demo portfolio\" tampil di setiap halaman."
+  ],
+  "impact": [
+    "Permintaan harga masuk dengan ukuran, jumlah, berat, dan lokasi kirim yang sudah lengkap.",
+    "Admin tidak lagi bolak-balik bertanya, sehingga penawaran bisa dibalas lebih cepat.",
+    "Pembeli melihat perkiraan biaya dan berat sebelum chat, jadi yang menghubungi lebih serius.",
+    "Harga dan stok bisa diperbarui dari satu file data."
+  ],
+  "impactNote": "Ini dampak yang diharapkan, bukan hasil terukur. RUAS adalah concept project dan belum dipakai bisnis sungguhan.",
+  "commercial": "Cocok ditawarkan ke distributor dan toko besi, toko bahan bangunan skala menengah, dan supplier material konstruksi yang saat ini hanya menerima pesanan lewat chat. Satu pesanan proyek bisa bernilai puluhan juta rupiah, jadi website cukup membantu memenangkan beberapa penawaran tambahan untuk menutup biayanya.",
+  "liveUrl": "https://ruas-besi-demo.netlify.app/",
+  "repo": {
+    "label": "GitHub privat, tersedia saat diminta",
+    "url": ""
+  },
+  "cover": "home-desktop.webp",
+  "coverMobile": "home-mobile.webp",
+  "ogImage": "og.jpg",
+  "fullPage": "home-full.webp",
+  "showcase": [
+    {
+      "label": "Beranda",
+      "desktop": "home-desktop.webp",
+      "mobile": "home-mobile.webp",
+      "caption": "Pesan utama langsung menjelaskan cara memesan: cari ukuran, isi jumlah, kirim seluruh daftar sekaligus. Contoh pesan di sampingnya memperlihatkan apa yang diterima admin."
+    },
+    {
+      "label": "Katalog & harga",
+      "desktop": "katalog-desktop.webp",
+      "mobile": "katalog-mobile.webp",
+      "caption": "43 ukuran dengan berat, stok, dan harga contoh. Filter kategori, pencarian, dan ready stock."
+    },
+    {
+      "label": "Kalkulator berat",
+      "desktop": "kalkulator-desktop.webp",
+      "mobile": "kalkulator-mobile.webp",
+      "caption": "Enam profil dengan rumus terbuka. Hasil hitungan bisa langsung masuk ke daftar penawaran."
+    },
+    {
+      "label": "Daftar penawaran",
+      "desktop": "penawaran-desktop.webp",
+      "mobile": "penawaran-mobile.webp",
+      "caption": "Total berat, saran armada, dan gratis ongkir per area dihitung otomatis. Dikirim lewat formulir atau satu pesan WhatsApp."
+    }
+  ]
+}

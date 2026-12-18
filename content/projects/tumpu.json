@@ -1,7 +1,7 @@
 {
   "_catatan": "Satu file = satu project. Untuk menambah project baru: salin file ini, ganti nama file dan slug, isi teksnya, lalu taruh screenshot di folder dengan nama yang sama dengan slug.",
   "slug": "tumpu",
-  "order": 1,
+  "order": 2,
   "featured": false,
   "published": true,
   "name": "TUMPU",

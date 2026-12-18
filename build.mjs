@@ -375,7 +375,7 @@ function renderHome() {
       ${site.packages.map((p, i) => `<li class="offer${p.highlight ? " is-hl" : ""}">
         <p class="mono offer-meta">${pad(i + 1)} · ${esc(p.time)}${p.revisions ? ` · Revisi ${esc(p.revisions)}` : ""}</p>
         <div class="offer-main">
-          <h3>${esc(p.name)}${p.highlight ? ` <span class="badge mono">Setara TUMPU</span>` : ""}</h3>
+          <h3>${esc(p.name)}${p.highlight ? ` <span class="badge mono">Setara RUAS</span>` : ""}</h3>
           <p>${esc(p.desc || p.for)}</p>
           <p class="offer-scope">${esc(p.scope)}</p>
         </div>
