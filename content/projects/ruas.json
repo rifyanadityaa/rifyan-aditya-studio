@@ -72,28 +72,32 @@
   "stack": [
     {
       "name": "HTML, CSS, JavaScript",
-      "why": "Tanpa framework dan tanpa database, halaman ringan dan mudah dirawat."
+      "why": "Tanpa framework, ringan, data produk dan harga di satu file."
     },
     {
-      "name": "Netlify",
-      "why": "Hosting gratis untuk tahap demo, ditambah Netlify Forms untuk permintaan penawaran."
+      "name": "localStorage",
+      "why": "Daftar penawaran tersimpan di browser pembeli tanpa database atau akun."
     },
     {
-      "name": "Satu file data",
-      "why": "Harga per kg, ukuran, stok, dan area kirim diubah di satu file. Harga per batang dihitung otomatis."
+      "name": "Netlify + Netlify Forms",
+      "why": "Hosting gratis dan formulir permintaan tanpa server."
+    },
+    {
+      "name": "GitHub",
+      "why": "Riwayat perubahan; setiap merge otomatis di-deploy."
     }
   ],
   "testing": [
-    "Diuji otomatis di layar desktop (1366px) dan HP (390px): semua halaman tampil tanpa error JavaScript.",
-    "Skenario lengkap: 2 ukuran dari katalog dan 1 dari kalkulator, total 3,87 ton. Subtotal, saran armada, dan gratis ongkir area Bekasi dicek benar.",
-    "Validasi formulir: isian wajib ditandai saat kosong. Isi pesan WhatsApp terformat dicek baris per baris."
+    "Alur lengkap diuji otomatis di desktop (1366px) dan HP (390px): filter, pencarian, tambah ke daftar, kalkulator, validasi formulir, tanpa error JavaScript.",
+    "Formulir live terkirim ke Netlify Forms dan diarahkan ke halaman terima kasih (18 Des 2026).",
+    "Berat per batang dicocokkan dengan rumus berat jenis baja 7,85 dan tabel profil standar."
   ],
   "design": [
-    "Navy tua dan oranye bata. Oranye dipakai hemat, hanya untuk aksi dan angka penting.",
-    "Huruf judul Bricolage Grotesque yang tegas, teks DM Sans yang mudah dibaca, dan angka berat yang rapi untuk dibandingkan.",
-    "Ikon penampang profil (bulat, WF, kanal C, siku, hollow) dibuat sendiri, bukan foto stok, karena perusahaan fiktif tidak punya foto gudang asli.",
-    "Identitas visual dibuat berbeda dari TUMPU, supaya terlihat bahwa desain mengikuti bisnisnya, bukan template.",
-    "Tanpa testimoni dan tanpa angka klien. Label \"Website demo portfolio\" tampil di setiap halaman."
+    "Navy tinta dan oranye bata, warna yang dekat dengan material bangunan, dipilih agar berbeda jelas dari project lain di portfolio.",
+    "Judul memakai Bricolage Grotesque yang berkarakter, teks memakai DM Sans yang mudah dibaca, angka rata untuk tabel harga.",
+    "Gambar latar ujung tumpukan besi beton dibuat sendiri lewat kode, bukan foto stok.",
+    "Sembilan ikon duotone buatan sendiri untuk jenis pekerjaan dan keunggulan.",
+    "Tanpa testimoni dan tanpa angka klien. Label \"Website demo\" tampil di setiap halaman."
   ],
   "impact": [
     "Permintaan harga masuk dengan ukuran, jumlah, berat, dan lokasi kirim yang sudah lengkap.",
