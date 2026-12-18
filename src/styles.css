@@ -245,8 +245,8 @@ em { font-style: normal; color: var(--accent); }
 .about-text p { color: var(--ink-2); max-width: 36em; }
 .about-text p:first-child { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; color: var(--ink); letter-spacing: -.01em; }
 .about-side { display: grid; gap: 32px; align-content: start; }
-.portrait { margin: 0; display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; align-items: end; }
-.portrait img { width: 168px; height: 210px; object-fit: cover; display: block; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 68%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 68%, transparent 100%); mask-composite: intersect; }
+.portrait { margin: 0; display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 20px; align-items: end; }
+.portrait img { width: 144px; height: 180px; object-fit: cover; display: block; border-radius: 16px; background: var(--panel); box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px var(--rule); margin: 7px; }
 .portrait figcaption { display: grid; gap: 4px; padding-bottom: 4px; }
 .portrait figcaption strong { font-weight: 600; font-size: 18px; letter-spacing: -.01em; }
 .portrait figcaption span { color: var(--ink-2); font-size: 15px; line-height: 1.4; }
@@ -263,7 +263,7 @@ em { font-style: normal; color: var(--accent); }
 .exp-list strong { font-weight: 500; }
 .exp-list .exp-org { color: var(--ink-2); }
 .exp-list li p { margin: 4px 0 0; font-size: 15px; color: var(--muted); max-width: 34em; }
-@media (max-width: 860px) { .about { grid-template-columns: 1fr; } .portrait { grid-template-columns: 128px minmax(0, 1fr); } .portrait img { width: 128px; height: 160px; } .exp-list li { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } .portrait { grid-template-columns: 126px minmax(0, 1fr); } .portrait img { width: 112px; height: 140px; border-radius: 14px; } .exp-list li { grid-template-columns: 1fr; } }
 
 /* faq */
 .faq { border-top: 1px solid var(--ink); max-width: 980px; }
