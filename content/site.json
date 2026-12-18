@@ -5,7 +5,7 @@
   "role": "Business Website & Web Application Developer",
   "url": "https://rifyan-aditya-studio.netlify.app",
   "lang": "id",
-  "description": "Website dan aplikasi web untuk UMKM, supplier industri, rental, dan trading di Indonesia. Dibangun oleh Rifyan Aditya, berlatar belakang operasional, inventory, dan teknik otomasi elektro.",
+  "description": "Website dan aplikasi web untuk supplier, distributor, dan UMKM B2B di Indonesia, khususnya bahan bangunan dan besi. Dibangun oleh Rifyan Aditya, berlatar belakang operasional, inventory, dan teknik otomasi elektro.",
   "contact": {
     "whatsapp": "",
     "whatsappMessage": "",
@@ -16,10 +16,26 @@
     "location": "Jakarta, kerja remote"
   },
   "hero": {
-    "eyebrow": "Menerima project baru · UMKM & bisnis B2B",
+    "eyebrow": "Menerima project baru · Supplier & distributor B2B",
     "titleBefore": "Dari chat dan Excel, menjadi website yang",
     "titleEmphasis": "bekerja.",
-    "lead": "Saya Rifyan Aditya. Sehari-hari saya bekerja di operasional: mengelola inventory suku cadang, master data, dan aset perusahaan. Saya tahu bagaimana katalog, stok, dan laporan yang berantakan memperlambat bisnis. Sekarang saya membangun website dan aplikasi web untuk merapikannya."
+    "lead": "Saya Rifyan Aditya. Sehari-hari saya bekerja di operasional: mengelola inventory, master data, dan aset perusahaan. Saya tahu bagaimana katalog, stok, dan penawaran yang berantakan memperlambat bisnis. Sekarang saya membangun website dan aplikasi web untuk merapikannya.",
+    "showWork": false,
+    "focusLabel": "Fokus saat ini",
+    "focus": [
+      {
+        "k": "Distributor bahan bangunan & besi",
+        "v": "Katalog stok, daftar harga, permintaan penawaran proyek"
+      },
+      {
+        "k": "Supplier & toko bangunan",
+        "v": "Produk mudah dicari, order lewat form atau WhatsApp"
+      },
+      {
+        "k": "Trading & supplier industri B2B",
+        "v": "Penawaran tertulis cepat, data pelanggan rapi"
+      }
+    ]
   },
   "process": [
     {
@@ -74,7 +90,7 @@
       "time": "3 sampai 4 minggu",
       "revisions": "2 putaran",
       "price": "Rp4.500.000",
-      "for": "Supplier, rental, dan trading dengan banyak produk",
+      "for": "Supplier, distributor, dan trading dengan banyak produk",
       "desc": "Untuk bisnis yang setiap hari ditanya \"ada barang apa, harganya berapa?\"."
     },
     {
@@ -118,7 +134,7 @@
   "about": {
     "title": "Dari gudang, data stok, dan lantai produksi ke membangun website.",
     "paragraphs": [
-      "Halo, saya Rifyan. Saya lulusan Teknik Otomasi Elektro ITS, dan sekarang bekerja sebagai Parts Analyst di Traktor Nusantara, Jakarta, untuk lini forklift dan material handling.",
+      "Halo, saya Rifyan. Saya lulusan Teknik Otomasi Elektro ITS, dan sekarang bekerja sebagai Parts Analyst di sebuah perusahaan distribusi alat berat di Jakarta.",
       "Pekerjaan saya sehari-hari: merencanakan stok suku cadang, menjaga master data dan katalog part tetap akurat, memprediksi kebutuhan dari data penjualan, dan memilah barang yang lambat atau tidak bergerak. Sebelumnya saya mengelola aset perusahaan dan proyek panel surya, serta menjalani management trainee di pabrik air minum kemasan.",
       "Dari situ saya melihat masalah yang sama berulang: data tersebar di banyak file, katalog sulit dicari, laporan dibuat manual. Itu yang sekarang saya bantu rapikan lewat website dan aplikasi web.",
       "Studio ini masih baru. Semua karya di sini adalah pekerjaan saya sendiri dan diberi label apa adanya."
@@ -126,7 +142,7 @@
     "facts": [
       {
         "label": "Pekerjaan sekarang",
-        "value": "Parts Analyst, Traktor Nusantara (forklift & material handling)"
+        "value": "Parts Analyst, perusahaan distribusi alat berat"
       },
       {
         "label": "Keahlian",
@@ -153,13 +169,13 @@
       {
         "period": "Mar 2026 – sekarang",
         "role": "Parts Analyst",
-        "org": "Traktor Nusantara, Jakarta",
+        "org": "Perusahaan distribusi alat berat, Jakarta",
         "desc": "Perencanaan stok suku cadang, master data & katalog part, forecasting dari data unit dan penjualan."
       },
       {
         "period": "Sep 2024 – Feb 2026",
         "role": "Administration & Asset Management",
-        "org": "Traktor Nusantara, Jakarta",
+        "org": "Perusahaan distribusi alat berat, Jakarta",
         "desc": "Inventaris aset, pelaporan, koordinasi pengadaan, proyek instalasi panel surya (PLTS) di kantor cabang."
       },
       {
@@ -225,14 +241,13 @@
     }
   ],
   "industries": [
-    "Rental alat & mesin",
+    "Distributor bahan bangunan",
+    "Supplier besi & baja",
+    "Toko bangunan",
     "Supplier industri",
     "Trading & distributor",
-    "Bisnis jasa",
-    "Bengkel & workshop",
-    "Toko bahan bangunan",
-    "Klinik & layanan kesehatan",
-    "Katering & F&B"
+    "Sparepart & bengkel",
+    "Gudang & logistik"
   ],
   "flow": {
     "title": "Lima titik di mana bisnis biasanya kehilangan waktu dan pelanggan.",

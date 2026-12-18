@@ -264,11 +264,14 @@ function renderHome() {
           <a class="pill pill-outline" ${waAttrs()}>${HAS_WA ? "Ngobrol via WhatsApp" : "Ceritakan kebutuhan Anda"} <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <a class="hero-work" href="/karya/${f.slug}/" aria-label="Case study ${esc(f.name)}">
+      ${h.showWork === false && h.focus?.length ? `<div class="hero-focus">
+        <p class="mono hero-focus-label">${esc(h.focusLabel || "Fokus")}</p>
+        <ol>${h.focus.map((x, i) => `<li><span class="mono">${pad(i + 1)}</span><strong>${esc(x.k)}</strong><span>${esc(x.v)}</span></li>`).join("")}</ol>
+      </div>` : `<a class="hero-work" href="/karya/${f.slug}/" aria-label="Case study ${esc(f.name)}">
         ${browserFrame(f, f.cover, "", f.liveUrl, { lazy: false })}
         ${f.coverMobile ? phoneFrame(f, f.coverMobile, "", { lazy: false }) : ""}
         <span class="hero-work-cap mono">${pad(1)} · ${esc(f.name)} · ${esc(typeOf(f).short)} <span aria-hidden="true">↗</span></span>
-      </a>
+      </a>`}
     </div>
   </div>
   ${site.industries?.length ? `<div class="strip"><div class="wrap strip-row"><p class="mono strip-label">Untuk bisnis seperti</p><ul>${site.industries.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>` : ""}
